@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.Map;
+import java.util.function.Consumer;
 
 /* The View when user discover dishes*/
 public class DiscoverDishesView extends JPanel implements DiscoverDishesViewModelListener {
@@ -46,6 +47,9 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
                               BucketListController bucketList, BucketListViewModel bucketModel) {
         this.bucketModel = bucketModel;
         this.bucketList = bucketList;
+    private String shownDishCountryCode = null;
+
+    public DiscoverDishesView(DiscoverDishesViewModel discoverDishesViewModel, Map<String, String> countryNamesByCode) {
         this.countryNamesByCode = countryNamesByCode;
         this.discoverDishesViewModel = discoverDishesViewModel;
         discoverDishesViewModel.addListener(this);
@@ -125,6 +129,7 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
                             if (currentState.getCurrentDish()[i] != null) { DiscoverDishesView.this.remove
                                     (currentState.getCurrentDish()[i]);}
                         }
+                        shownDishCountryCode = null;
 
                         discoverDishesController.execute(
                                 currentState.getSearchTarget(),
@@ -168,6 +173,7 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
                             if (currentState.getCurrentDish()[i] != null) { DiscoverDishesView.this.remove
                                     (currentState.getCurrentDish()[i]);}
                         }
+                        shownDishCountryCode = null;
 
                         discoverDishesController.execute(
                                 currentState.getSearchTarget(),
@@ -192,6 +198,7 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
                                 if (currentState.getCurrentDish()[i] != null) { DiscoverDishesView.this.remove
                                         (currentState.getCurrentDish()[i]);}
                             }
+                            shownDishCountryCode = null;
 
 //                            // everytime press prevPage, the system will automatically search for dish
 //                            discoverDishesController.execute(
@@ -217,6 +224,7 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
                             if (currentState.getCurrentDish()[i] != null) { DiscoverDishesView.this.remove
                                     (currentState.getCurrentDish()[i]);}
                         }
+                        shownDishCountryCode = null;
 
 //                        // everytime press nextpage, the system will automatically search for dish
 //                        discoverDishesController.execute(
@@ -253,6 +261,7 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
                                 if (currentState.getCurrentDish()[i] != null) { DiscoverDishesView.this.remove
                                         (currentState.getCurrentDish()[i]);}
                             }
+                            shownDishCountryCode = null;
 
 //                            // everytime set page, the system will automatically search for dish
 //                            discoverDishesController.execute(
@@ -348,6 +357,9 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
 
     @Override
     public void stateChanged(DishCardData dish, int dishIndex) {
+        if (dishIndex == 0) {
+            shownDishCountryCode = dish.countryCode;
+        }
         String country = countryNamesByCode.getOrDefault(dish.countryCode, dish.countryCode);
         DishCardPanel card = new DishCardPanel(dish, country, false, saved -> {
             bucketList.setSaved(userId, dish, saved);
@@ -411,5 +423,21 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
         backButton.setBounds(260, 20, 150, 30);
         backButton.addActionListener(evt -> onClick.run());
         this.add(backButton);
+    }
+
+    /**
+     * Sets what happens when Find Restaurants Nearby is clicked.
+     * The action receives the country code to preselect: the selected country, or, after a dish-name search,
+     * the country of the first dish shown. It is null if no country is known.
+     *
+     * @param onClick the action to run
+     */
+    public void setOnFindRestaurants(Consumer<String> onClick) {
+        viewRestaurants.addActionListener(evt -> {
+            final DiscoverDishesState state = discoverDishesViewModel.getState();
+            final String code = state.getSearchByDish() ? shownDishCountryCode : state.getSearchTarget();
+            // only pass codes that Find Restaurants has in its dropdown
+            onClick.accept(countryNamesByCode.containsKey(code) ? code : null);
+        });
     }
 }
