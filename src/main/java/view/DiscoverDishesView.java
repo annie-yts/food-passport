@@ -3,9 +3,7 @@ package view;
 import interface_adapter.discover_dishes.*;
 import interface_adapter.bucket_list.BucketListController;
 import interface_adapter.bucket_list.BucketListViewModel;
-import use_case.DishData;
-import use_case.bucket_list.BucketListEntry;
-import use_case.discover_dishes.ApiException;
+import interface_adapter.bucket_list.SavedDish;
 
 import javax.swing.*;
 import javax.swing.event.ListSelectionEvent;
@@ -338,7 +336,7 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
     private void openBucketList() {
         try {
             bucketList.loadItems(userId);
-            List<BucketListEntry> items = bucketModel.getItems();
+            List<SavedDish> items = bucketModel.getItems();
             BucketListDialog dialog = new BucketListDialog(SwingUtilities.getWindowAncestor(this),
                     userId, bucketList, countryNamesByCode, items, this::refreshStars);
             dialog.setVisible(true);
@@ -349,7 +347,7 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
     }
 
     @Override
-    public void stateChanged(DishData dish, int dishIndex) {
+    public void stateChanged(DishCardData dish, int dishIndex) {
         String country = countryNamesByCode.getOrDefault(dish.countryCode, dish.countryCode);
         DishCardPanel card = new DishCardPanel(dish, country, false, saved -> {
             bucketList.setSaved(userId, dish, saved);
@@ -394,10 +392,10 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
 
     }
     @Override
-    public void stateChanged(ApiException e) {
+    public void showError(String message) {
         JOptionPane.showMessageDialog(
                 this,
-                "Network error!",
+                message,
                 "Error",
                 JOptionPane.ERROR_MESSAGE
         );
