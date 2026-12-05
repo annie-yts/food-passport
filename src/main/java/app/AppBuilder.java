@@ -6,6 +6,11 @@ import data_access.FileCountryListDataAccessObject;
 import data_access.FileUserDataAccessObject;
 import data_access.TheMealDBClient;
 import data_access.WorldmapAccessObject;
+import data_access.FileWorldMapPassportReader;
+import interface_adapter.world_map.OpenWorldMapController;
+import interface_adapter.world_map.OpenWorldMapPresenter;
+import interface_adapter.world_map.WorldMapViewModel;
+import use_case.open_world_map.OpenWorldMapInteractor;
 import interface_adapter.ViewManagerModel;
 import interface_adapter.add_stamp.*;
 import interface_adapter.bucket_list.BucketListController;
@@ -119,6 +124,7 @@ public class AppBuilder {
     private LoginViewModel loginViewModel;
     private HomeViewModel homeViewModel;
     private HomeView homeView;
+    private final WorldMapViewModel worldMapViewModel = new WorldMapViewModel();
     private ProfileViewModel profileViewModel;
     private ProfileView profileView;
     private AccountSettingsViewModel accountSettingsViewModel;
@@ -163,9 +169,15 @@ public class AppBuilder {
     public AppBuilder addWorldMapView() {
         final WorldMapView worldMap = new WorldMapView(
                 new WorldmapAccessObject().getCountryGraph("/worldmap.geojson"),
+                worldMapViewModel,
                 () -> switchTo(HomeViewModel.VIEW_NAME));
         cardPanel.add(worldMap, WorldMapView.VIEW_NAME);
-        homeView.setOnWorldMap(() -> switchTo(WorldMapView.VIEW_NAME));
+        final OpenWorldMapPresenter presenter = new OpenWorldMapPresenter(worldMapViewModel, viewManagerModel);
+        final FileWorldMapPassportReader passports =
+                new FileWorldMapPassportReader(userDataAccessObject, passportDataAccessObject);
+        final OpenWorldMapController controller = new OpenWorldMapController(
+                new OpenWorldMapInteractor(passports, presenter));
+        homeView.setOnWorldMap(controller::execute);
         return this;
     }
 
