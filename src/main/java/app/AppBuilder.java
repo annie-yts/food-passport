@@ -10,6 +10,7 @@ import data_access.FileWorldMapPassportReader;
 import interface_adapter.world_map.OpenWorldMapController;
 import interface_adapter.world_map.OpenWorldMapPresenter;
 import interface_adapter.world_map.WorldMapViewModel;
+import use_case.open_world_map.WorldMapPassportDataAccessInterface;
 import use_case.open_world_map.OpenWorldMapInteractor;
 import interface_adapter.ViewManagerModel;
 import interface_adapter.add_stamp.*;
@@ -174,7 +175,7 @@ public class AppBuilder {
                 () -> switchTo(HomeViewModel.VIEW_NAME));
         cardPanel.add(worldMapView, WorldMapView.VIEW_NAME);
         final OpenWorldMapPresenter presenter = new OpenWorldMapPresenter(worldMapViewModel, viewManagerModel);
-        final FileWorldMapPassportReader passports =
+        final WorldMapPassportDataAccessInterface passports =
                 new FileWorldMapPassportReader(userDataAccessObject, passportDataAccessObject);
         final OpenWorldMapController controller = new OpenWorldMapController(
                 new OpenWorldMapInteractor(passports, presenter));
