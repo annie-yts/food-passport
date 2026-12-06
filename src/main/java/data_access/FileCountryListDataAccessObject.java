@@ -10,9 +10,9 @@ import use_case.stamp_dish.CountryListDataAccessInterface;
  * it through {@link CountryMapping}.
  */
 public class FileCountryListDataAccessObject
-    implements CountryListDataAccessInterface,
-    OpenAddStampCountryDataAccessInterface,
-    SearchDishCountryDataAccessInterface {
+        implements CountryListDataAccessInterface,
+        OpenAddStampCountryDataAccessInterface,
+        SearchDishCountryDataAccessInterface {
     private final CountryMapping countryMapping;
 
     /**

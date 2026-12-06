@@ -101,11 +101,11 @@ class SearchDishInteractorTest {
     @Test
     void mixOfKnownAndUnknownCountries() {
         api.dishesToReturn =
-            new Dish[] {
-                dish("1", "Pad Thai", "THA"),
-                dish("2", "Mystery Stew", "ATL"),
-                dish("3", "Padron peppers", "ESP")
-            };
+                new Dish[] {
+                        dish("1", "Pad Thai", "THA"),
+                        dish("2", "Mystery Stew", "ATL"),
+                        dish("3", "Padron peppers", "ESP")
+                };
 
         interactor.execute("pad");
 

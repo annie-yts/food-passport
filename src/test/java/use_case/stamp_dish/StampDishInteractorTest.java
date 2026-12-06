@@ -217,9 +217,9 @@ class StampDishInteractorTest {
     @Test
     void placeTextIsSavedAsPlaceType() {
         interactor.execute(
-            new StampDishInputData(
-                "demo-user", "53191", "Pad Thai", "THA", null, null, "2026-11-01",
-                "RESTAURANT", 5, "", "Sid's Cafe"));
+                new StampDishInputData(
+                        "demo-user", "53191", "Pad Thai", "THA", null, null, "2026-11-01",
+                        "RESTAURANT", 5, "", "Sid's Cafe"));
 
         assertNull(presenter.lastError);
         DishStamp stamp = dataAccess.passports.get("demo-user").getStamps().get(0);
@@ -229,9 +229,9 @@ class StampDishInteractorTest {
     @Test
     void unknownPlaceIsRejected() {
         interactor.execute(
-            new StampDishInputData(
-                "demo-user", "53191", "Pad Thai", "THA", null, null, "2026-11-01",
-                "SPACE", 5, "", ""));
+                new StampDishInputData(
+                        "demo-user", "53191", "Pad Thai", "THA", null, null, "2026-11-01",
+                        "SPACE", 5, "", ""));
 
         assertEquals("Pick where you ate it.", presenter.lastError);
         assertNull(presenter.lastSuccess);

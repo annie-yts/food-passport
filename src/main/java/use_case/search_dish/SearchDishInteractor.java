@@ -17,14 +17,14 @@ public class SearchDishInteractor implements SearchDishInputBoundary {
     /**
      * Creates the interactor.
      *
-     * @param api searches TheMealDB
+     * @param api         searches TheMealDB
      * @param countryList the list of valid countries
-     * @param presenter receives the search results
+     * @param presenter   receives the search results
      */
     public SearchDishInteractor(
-        SearchDishApiAccessInterface api,
-        SearchDishCountryDataAccessInterface countryList,
-        SearchDishOutputBoundary presenter) {
+            SearchDishApiAccessInterface api,
+            SearchDishCountryDataAccessInterface countryList,
+            SearchDishOutputBoundary presenter) {
         this.api = api;
         this.countryList = countryList;
         this.presenter = presenter;
@@ -42,7 +42,7 @@ public class SearchDishInteractor implements SearchDishInputBoundary {
         } catch (SearchDishApiException e) {
             // API down or bad response: let the user stamp the dish manually instead.
             presenter.prepareApiUnavailableView(
-                "Couldn't reach TheMealDB. Enter the dish manually.");
+                    "Couldn't reach TheMealDB. Enter the dish manually.");
             return;
         }
         if (dishes.length == 0) {
@@ -63,13 +63,13 @@ public class SearchDishInteractor implements SearchDishInputBoundary {
                 countryName = null;
             }
             suggestions.add(
-                new SearchDishOutputData.Suggestion(
-                    dish.getId(),
-                    dish.getName(),
-                    countryCode,
-                    countryName,
-                    dish.getCategory(),
-                    dish.getThumbnailUrl()));
+                    new SearchDishOutputData.Suggestion(
+                            dish.getId(),
+                            dish.getName(),
+                            countryCode,
+                            countryName,
+                            dish.getCategory(),
+                            dish.getThumbnailUrl()));
         }
         presenter.prepareSuccessView(new SearchDishOutputData(suggestions));
     }
