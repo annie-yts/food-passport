@@ -25,7 +25,7 @@ import use_case.find_restaurants.PlacesGateway;
 public class OverpassPlacesGateway implements PlacesGateway {
     private static final List<String> URLS = List.of(
             "https://overpass-api.de/api/interpreter",
-            "https://overpass.kumi.systems.api/interpreter");
+            "https://overpass.kumi.systems/api/interpreter");
     private static final String USER_AGENT = "FoodPassport-csc207/1.0";
 
     private final HttpClient client = HttpClient.newBuilder()

@@ -33,7 +33,7 @@ public class FindRestaurantsPresenter implements FindRestaurantsOutputBoundary {
         FindRestaurantsState state = viewModel.getState();
         state.setMatchedLocation(outputData.matchedLocation());
         state.setResultLines(lines);
-        state.setErrorMessage("");
+        state.setErrorMessage(lines.isEmpty() ? "No restaurants found nearby." : "");
         viewModel.notifyStateChanged();
     }
 

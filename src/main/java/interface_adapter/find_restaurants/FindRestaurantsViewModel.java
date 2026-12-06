@@ -31,9 +31,12 @@ public class FindRestaurantsViewModel {
      * @return the prompt text
      */
     public static String initialMessage(String countryName) {
-        final String demonym = DEMONYMS.get(countryName);
-        final String what = demonym != null ? demonym
-                : countryName!= null ? countryName: "nearby";
+        String what = "nearby";
+        if (DEMONYMS.containsKey(countryName)) {
+            what = DEMONYMS.get(countryName);
+        } else if (countryName != null && DEMONYMS.containsKey(countryName)) {
+            what = countryName;
+        }
         return "Enter an address and press Search to find " + what
                 + " restaurants near you.";
     }
