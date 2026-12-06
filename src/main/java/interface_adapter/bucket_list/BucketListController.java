@@ -1,7 +1,7 @@
 package interface_adapter.bucket_list;
 
 import interface_adapter.discover_dishes.RecipeCardData;
-import interface_adapter.discover_dishes.DishCardMapper;
+import interface_adapter.discover_dishes.RecipeCardMapper;
 import java.util.List;
 import java.util.stream.Collectors;
 import use_case.bucket_list.BucketListInputBoundary;
@@ -28,7 +28,7 @@ public class BucketListController {
      * @param saved whether the dish should be saved
      */
     public void setSaved(String userId, RecipeCardData dish, boolean saved) {
-        bucketList.setSaved(new BucketListInputData(userId, DishCardMapper.toInput(dish), saved));
+        bucketList.setSaved(new BucketListInputData(userId, RecipeCardMapper.toInput(dish), saved));
     }
 
     /**
@@ -39,7 +39,7 @@ public class BucketListController {
      */
     public void loadSavedStatuses(String userId, List<RecipeCardData> dishes) {
         bucketList.loadSavedStatuses(
-                userId, dishes.stream().map(DishCardMapper::toInput).collect(Collectors.toList()));
+                userId, dishes.stream().map(RecipeCardMapper::toInput).collect(Collectors.toList()));
     }
 
     /**

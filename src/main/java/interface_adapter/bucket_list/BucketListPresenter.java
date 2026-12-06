@@ -1,6 +1,6 @@
 package interface_adapter.bucket_list;
 
-import interface_adapter.discover_dishes.DishCardMapper;
+import interface_adapter.discover_dishes.RecipeCardMapper;
 import java.util.List;
 import java.util.stream.Collectors;
 import use_case.bucket_list.BucketListEntry;
@@ -38,7 +38,7 @@ public class BucketListPresenter implements BucketListOutputBoundary {
     public void presentItems(List<BucketListEntry> items) {
         model.setItems(
                 items.stream()
-                        .map(item -> new SavedDish(DishCardMapper.toCard(item.dish), item.addedOn))
+                        .map(item -> new SavedRecipe(RecipeCardMapper.toCard(item.dish), item.addedOn))
                         .collect(Collectors.toList()));
     }
 }

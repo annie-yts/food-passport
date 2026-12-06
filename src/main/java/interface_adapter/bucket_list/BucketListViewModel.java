@@ -5,7 +5,7 @@ import java.util.List;
 /** Holds the latest saved cards and membership flags supplied by the presenter. */
 public class BucketListViewModel {
     private List<Boolean> savedStatuses = List.of();
-    private List<SavedDish> items = List.of();
+    private List<SavedRecipe> items = List.of();
 
     /**
      * Supplies star states for the most recent membership lookup.
@@ -30,7 +30,7 @@ public class BucketListViewModel {
      *
      * @return the most recently loaded saved dishes
      */
-    public List<SavedDish> getItems() {
+    public List<SavedRecipe> getItems() {
         return items;
     }
 
@@ -39,7 +39,7 @@ public class BucketListViewModel {
      *
      * @param items saved recipes with their original save dates
      */
-    void setItems(List<SavedDish> items) {
+    void setItems(List<SavedRecipe> items) {
         this.items = List.copyOf(items);
     }
 }
