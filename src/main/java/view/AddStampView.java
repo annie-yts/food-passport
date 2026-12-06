@@ -426,7 +426,7 @@ public class AddStampView extends JPanel implements AddStampViewModelListener {
                 category,
                 thumbnailUrl,
                 dateField.getText(),
-                (PlaceType) placeBox.getSelectedItem(),
+                ((PlaceType) placeBox.getSelectedItem()).name(),
                 ratingStars.getValue(),
                 notesArea.getText(),
                 restaurantName);

@@ -4,29 +4,26 @@ import entities.Dish;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import use_case.discover_dishes.ApiAccessBoundary;
-import use_case.discover_dishes.ApiException;
-import use_case.stamp_dish.CountryListDataAccessInterface;
 
 /**
  * Interactor for the Search Dish use case. Searches TheMealDB by dish name and marks results whose
  * country isn't in our list so the user can pick one.
  */
 public class SearchDishInteractor implements SearchDishInputBoundary {
-    private final ApiAccessBoundary api;
-    private final CountryListDataAccessInterface countryList;
+    private final SearchDishApiAccessInterface api;
+    private final SearchDishCountryDataAccessInterface countryList;
     private final SearchDishOutputBoundary presenter;
 
     /**
      * Creates the interactor.
      *
-     * @param api searches TheMealDB
+     * @param api         searches TheMealDB
      * @param countryList the list of valid countries
-     * @param presenter receives the search results
+     * @param presenter   receives the search results
      */
     public SearchDishInteractor(
-            ApiAccessBoundary api,
-            CountryListDataAccessInterface countryList,
+            SearchDishApiAccessInterface api,
+            SearchDishCountryDataAccessInterface countryList,
             SearchDishOutputBoundary presenter) {
         this.api = api;
         this.countryList = countryList;
@@ -41,8 +38,8 @@ public class SearchDishInteractor implements SearchDishInputBoundary {
         }
         Dish[] dishes;
         try {
-            dishes = api.getDish(query.trim(), true);
-        } catch (ApiException e) {
+            dishes = api.searchDishesByName(query.trim());
+        } catch (SearchDishApiException e) {
             // API down or bad response: let the user stamp the dish manually instead.
             presenter.prepareApiUnavailableView(
                     "Couldn't reach TheMealDB. Enter the dish manually.");

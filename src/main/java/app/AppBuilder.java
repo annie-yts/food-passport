@@ -78,7 +78,6 @@ import use_case.delete_account.DeleteAccountOutputBoundary;
 import use_case.delete_stamp.DeleteStampInputBoundary;
 import use_case.delete_stamp.DeleteStampInteractor;
 import use_case.delete_stamp.DeleteStampOutputBoundary;
-import use_case.discover_dishes.ApiAccessBoundary;
 import use_case.discover_dishes.DiscoverDishesInputBoundary;
 import use_case.discover_dishes.DiscoverDishesInteractor;
 import use_case.discover_dishes.DiscoverDishesOutputBoundary;
@@ -100,11 +99,11 @@ import use_case.open_profile.OpenProfileInteractor;
 import use_case.open_profile.OpenProfileOutputBoundary;
 import use_case.open_world_map.OpenWorldMapInteractor;
 import use_case.open_world_map.WorldMapPassportDataAccessInterface;
+import use_case.search_dish.SearchDishApiAccessInterface;
 import use_case.search_dish.SearchDishInteractor;
 import use_case.signup.SignupInputBoundary;
 import use_case.signup.SignupInteractor;
 import use_case.signup.SignupOutputBoundary;
-import use_case.stamp_dish.CountryListDataAccessInterface;
 import use_case.stamp_dish.StampDishDataAccessInterface;
 import use_case.stamp_dish.StampDishInteractor;
 import view.AccountSettingsView;
@@ -157,7 +156,7 @@ public class AppBuilder {
     private LoginView loginView;
 
     private final CountryMapping countryMapping = new CountryMapping();
-    private final ApiAccessBoundary mealDbClient = new TheMealDbClient(countryMapping);
+    private final TheMealDbClient mealDbClient = new TheMealDbClient(countryMapping);
     private final AddStampViewModel addStampViewModel = new AddStampViewModel();
     private DiscoverDishesViewModel discoverDishesViewModel;
     private DiscoverDishesView discoverDishesView;
@@ -263,7 +262,7 @@ public class AppBuilder {
      * @return this builder, for chaining
      */
     public AppBuilder addStampView() {
-        final CountryListDataAccessInterface countries =
+        final FileCountryListDataAccessObject countries =
                 new FileCountryListDataAccessObject(countryMapping);
         final AddStampView view =
                 createStampView(
@@ -284,8 +283,8 @@ public class AppBuilder {
 
     static AddStampView createStampView(
             AddStampViewModel model,
-            ApiAccessBoundary api,
-            CountryListDataAccessInterface countries,
+            SearchDishApiAccessInterface api,
+            FileCountryListDataAccessObject countries,
             StampDishDataAccessInterface passports) {
         final SearchDishInteractor search =
                 new SearchDishInteractor(api, countries, new SearchDishPresenter(model));

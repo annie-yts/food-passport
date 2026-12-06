@@ -12,7 +12,6 @@ import java.util.HashMap;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import use_case.stamp_dish.CountryListDataAccessInterface;
 
 class OpenAddStampInteractorTest {
 
@@ -43,7 +42,7 @@ class OpenAddStampInteractorTest {
     }
 
     /** Only knows two countries. */
-    static class FakeCountryList implements CountryListDataAccessInterface {
+    static class FakeCountryList implements OpenAddStampCountryDataAccessInterface {
         @Override
         public Map<String, String> getCountryNamesByCode() {
             return Map.of("THA", "Thailand", "ETH", "Ethiopia");

@@ -1,6 +1,5 @@
 package interface_adapter.add_stamp;
 
-import entities.PlaceType;
 import use_case.stamp_dish.StampDishInputBoundary;
 import use_case.stamp_dish.StampDishInputData;
 
@@ -40,7 +39,7 @@ public class StampDishController {
             String category,
             String thumbnailUrl,
             String dateText,
-            PlaceType placeType,
+            String placeType,
             int rating,
             String notes,
             String restaurantName) {

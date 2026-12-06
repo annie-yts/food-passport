@@ -17,9 +17,11 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import use_case.discover_dishes.ApiAccessBoundary;
 import use_case.discover_dishes.ApiException;
+import use_case.search_dish.SearchDishApiAccessInterface;
+import use_case.search_dish.SearchDishApiException;
 
 /** Retrieves recipes from TheMealDB and resolves their countries using the bundled mapping. */
-public class TheMealDbClient implements ApiAccessBoundary {
+public class TheMealDbClient implements ApiAccessBoundary, SearchDishApiAccessInterface {
     private static final URI API_BASE = URI.create("https://www.themealdb.com/api/json/v1/1/");
     private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(15);
 
@@ -46,6 +48,23 @@ public class TheMealDbClient implements ApiAccessBoundary {
     TheMealDbClient(CountryMapping countries, URI baseUri) {
         this.countries = countries;
         this.baseUri = baseUri;
+    }
+
+    /**
+     * Searches for dishes by name for the Search Dish use case, reporting failures with its own
+     * exception.
+     *
+     * @param name the dish name to search for
+     * @return the matching dishes, or an empty array if none match
+     * @throws SearchDishApiException if TheMealDB can't be reached or sends a bad response
+     */
+    @Override
+    public Dish[] searchDishesByName(String name) {
+        try {
+            return getDish(name, true);
+        } catch (ApiException ex) {
+            throw new SearchDishApiException(ex.getMessage(), ex);
+        }
     }
 
     /**

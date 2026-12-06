@@ -7,34 +7,29 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import use_case.discover_dishes.ApiAccessBoundary;
-import use_case.discover_dishes.ApiException;
-import use_case.stamp_dish.CountryListDataAccessInterface;
 
 class SearchDishInteractorTest {
 
     /** Pretends to be TheMealDB. Returns whatever dishes the test sets, or throws. */
-    static class FakeApi implements ApiAccessBoundary {
+    static class FakeApi implements SearchDishApiAccessInterface {
         Dish[] dishesToReturn = new Dish[0];
         boolean shouldFail = false;
         String lastQuery;
-        Boolean lastSearchByDish;
         int calls = 0;
 
         @Override
-        public Dish[] getDish(String target, Boolean isSearchByDish) {
+        public Dish[] searchDishesByName(String name) {
             calls++;
-            lastQuery = target;
-            lastSearchByDish = isSearchByDish;
+            lastQuery = name;
             if (shouldFail) {
-                throw new ApiException("network down", null);
+                throw new SearchDishApiException("network down", null);
             }
             return dishesToReturn;
         }
     }
 
     /** Only knows two countries. */
-    static class FakeCountryList implements CountryListDataAccessInterface {
+    static class FakeCountryList implements SearchDishCountryDataAccessInterface {
         @Override
         public Map<String, String> getCountryNamesByCode() {
             return Map.of("THA", "Thailand", "ESP", "Spain");
@@ -107,9 +102,9 @@ class SearchDishInteractorTest {
     void mixOfKnownAndUnknownCountries() {
         api.dishesToReturn =
                 new Dish[] {
-                    dish("1", "Pad Thai", "THA"),
-                    dish("2", "Mystery Stew", "ATL"),
-                    dish("3", "Padron peppers", "ESP")
+                        dish("1", "Pad Thai", "THA"),
+                        dish("2", "Mystery Stew", "ATL"),
+                        dish("3", "Padron peppers", "ESP")
                 };
 
         interactor.execute("pad");
@@ -156,6 +151,5 @@ class SearchDishInteractorTest {
         interactor.execute("  pad  ");
 
         assertEquals("pad", api.lastQuery);
-        assertTrue(api.lastSearchByDish);
     }
 }

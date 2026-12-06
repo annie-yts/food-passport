@@ -1,7 +1,5 @@
 package use_case.stamp_dish;
 
-import entities.PlaceType;
-
 /** What the user entered in the Add Stamp form, passed from the controller to the interactor. */
 public class StampDishInputData {
     private final String userId;
@@ -11,7 +9,7 @@ public class StampDishInputData {
     private final String category;
     private final String thumbnailUrl;
     private final String dateText;
-    private final PlaceType placeType;
+    private final String placeType;
     private final int rating;
     private final String notes;
     private final String restaurantName;
@@ -39,7 +37,7 @@ public class StampDishInputData {
             String category,
             String thumbnailUrl,
             String dateText,
-            PlaceType placeType,
+            String placeType,
             int rating,
             String notes,
             String restaurantName) {
@@ -124,7 +122,7 @@ public class StampDishInputData {
      *
      * @return where the user ate the dish
      */
-    public PlaceType getPlaceType() {
+    public String getPlaceType() {
         return placeType;
     }
 
