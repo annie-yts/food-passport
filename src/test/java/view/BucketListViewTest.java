@@ -1,6 +1,8 @@
 package view;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import data_access.InMemoryPassportDataAccessObject;
 import data_access.InMemoryUserDataAccessObject;
@@ -13,9 +15,9 @@ import interface_adapter.bucket_list.BucketListViewModel;
 import interface_adapter.discover_dishes.DiscoverDishesController;
 import interface_adapter.discover_dishes.DiscoverDishesPresenter;
 import interface_adapter.discover_dishes.DiscoverDishesViewModel;
-import interface_adapter.discover_dishes.DishCardData;
-import interface_adapter.discover_dishes.OpenDiscoverDishesPresenter;
+import interface_adapter.discover_dishes.RecipeCardData;
 import interface_adapter.login.LoginViewModel;
+import interface_adapter.open_discover_dishes.OpenDiscoverDishesPresenter;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
@@ -30,7 +32,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 import org.junit.jupiter.api.Test;
-import use_case.DishData;
+import use_case.RecipeData;
 import use_case.bucket_list.BucketListInteractor;
 import use_case.discover_dishes.DiscoverDishesInputData;
 import use_case.discover_dishes.DiscoverDishesOutputData;
@@ -106,7 +108,7 @@ class BucketListViewTest {
                     model.getState().setSearchTarget("Soup");
                     model.getState().setSearchByDish(true);
                     view.stateChanged(
-                            new DishCardData("1", "Soup", "ITA", null, null, "", false), 0);
+                            new RecipeCardData("1", "Soup", "ITA", null, null, "", false), 0);
 
                     view.resetSearch("ITA");
 
@@ -114,7 +116,7 @@ class BucketListViewTest {
                     assertEquals("1", page.getText());
                     assertEquals(1, model.getState().getPage());
                     assertEquals("ITA", model.getState().getSearchTarget());
-                    JButton picker =
+                    final JButton picker =
                             descendants(view, JButton.class).stream()
                                     .filter(button -> "Italy".equals(button.getText()))
                                     .findFirst()
@@ -144,10 +146,10 @@ class BucketListViewTest {
                                             new InMemoryPassportDataAccessObject(),
                                             new BucketListPresenter(bucketModel)));
                     DiscoverDishesViewModel model = new DiscoverDishesViewModel();
-                    DiscoverDishesView view =
+                    final DiscoverDishesView view =
                             new DiscoverDishesView(
                                     model, Map.of("ITA", "Italy"), controller, bucketModel);
-                    Dish dish = new Dish("10", "Soup", "ITA", null, null, "Cook.", false);
+                    final Dish dish = new Dish("10", "Soup", "ITA", null, null, "Cook.", false);
                     InMemoryUserDataAccessObject users = new InMemoryUserDataAccessObject();
                     users.save(new User("andy", "andrew", "pw"));
                     users.save(new User("brian", "bri", "pw"));
@@ -163,7 +165,7 @@ class BucketListViewTest {
                             DiscoverDishesViewModel.VIEW_NAME, navigation.getCurrentViewName());
                     new DiscoverDishesPresenter(model)
                             .prepareSuccessView(
-                                    new DiscoverDishesOutputData(new DishData(dish), 0));
+                                    new DiscoverDishesOutputData(new RecipeData(dish), 0));
                     DishCardPanel card =
                             Arrays.stream(view.getComponents())
                                     .filter(c -> c instanceof DishCardPanel)
@@ -211,8 +213,8 @@ class BucketListViewTest {
                             new DiscoverDishesView(model, countries, controller, bucketModel);
                     view.openForUser("andy");
                     for (int i = 0; i < 8; i++) {
-                        DishCardData dish =
-                                new DishCardData(
+                        RecipeCardData dish =
+                                new RecipeCardData(
                                         "id" + i,
                                         "Dish " + i,
                                         "ITA",

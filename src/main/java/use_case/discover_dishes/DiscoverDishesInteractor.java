@@ -1,11 +1,11 @@
 package use_case.discover_dishes;
 
 import entities.Dish;
-import use_case.DishData;
+import use_case.RecipeData;
 
 /** Selects up to six matching dishes for a requested page and reports the search outcome. */
 public class DiscoverDishesInteractor implements DiscoverDishesInputBoundary {
-    private final ApiAccessBoundary mealDbObject;
+    private final DiscoverDishesDataAccessInterface mealDbObject;
     private final DiscoverDishesOutputBoundary discoverDishesPresenter;
 
     /**
@@ -15,7 +15,8 @@ public class DiscoverDishesInteractor implements DiscoverDishesInputBoundary {
      * @param discoverDishesPresenter recipient of search results and errors
      */
     public DiscoverDishesInteractor(
-            ApiAccessBoundary mealDbObject, DiscoverDishesOutputBoundary discoverDishesPresenter) {
+            DiscoverDishesDataAccessInterface mealDbObject,
+            DiscoverDishesOutputBoundary discoverDishesPresenter) {
         this.mealDbObject = mealDbObject;
         this.discoverDishesPresenter = discoverDishesPresenter;
     }
@@ -43,7 +44,7 @@ public class DiscoverDishesInteractor implements DiscoverDishesInputBoundary {
                 int dishIndex = 0;
                 for (int i = dishStartIndex; (i < dishStartIndex + 6) && i < dishes.length; i++) {
                     DiscoverDishesOutputData result =
-                            new DiscoverDishesOutputData(new DishData(dishes[i]), dishIndex);
+                            new DiscoverDishesOutputData(new RecipeData(dishes[i]), dishIndex);
                     discoverDishesPresenter.prepareSuccessView(result);
                     dishIndex++;
                 }

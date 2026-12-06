@@ -1,6 +1,9 @@
 package use_case.open_profile;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import entities.Dish;
 import entities.DishStamp;
@@ -188,7 +191,7 @@ class OpenProfileInteractorTest {
     }
 
     @Test
-    void dishTreeGroupsDishesByCountryAToZ() {
+    void dishTreeGroupsDishesByCountryAlphabetically() {
         stamp("Sushi", "JPN", LocalDate.of(2026, 11, 1), 5);
         stamp("Pasta", "ITA", LocalDate.of(2026, 11, 2), 3);
         stamp("Ramen", "JPN", LocalDate.of(2026, 11, 3), 4);

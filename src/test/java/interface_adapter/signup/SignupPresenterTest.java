@@ -1,6 +1,6 @@
 package interface_adapter.signup;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import interface_adapter.ViewManagerModel;
 import interface_adapter.login.LoginViewModel;

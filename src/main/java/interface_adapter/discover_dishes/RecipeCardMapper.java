@@ -1,11 +1,11 @@
 package interface_adapter.discover_dishes;
 
-import use_case.DishData;
+import use_case.RecipeData;
 
 /** Converts between recipe data at the use-case boundary and cards displayed by the UI. */
-public final class DishCardMapper {
+public final class RecipeCardMapper {
     /** Restricts construction because the mapping operations are static. */
-    private DishCardMapper() {}
+    private RecipeCardMapper() {}
 
     /**
      * Converts a use-case recipe into display data.
@@ -13,8 +13,8 @@ public final class DishCardMapper {
      * @param dish recipe associated with this operation
      * @return the corresponding dish card data
      */
-    public static DishCardData toCard(DishData dish) {
-        return new DishCardData(
+    public static RecipeCardData toCard(RecipeData dish) {
+        return new RecipeCardData(
                 dish.id,
                 dish.name,
                 dish.countryCode,
@@ -30,8 +30,8 @@ public final class DishCardMapper {
      * @param card recipe card used as the source of the request
      * @return the corresponding use-case dish data
      */
-    public static DishData toInput(DishCardData card) {
-        return new DishData(
+    public static RecipeData toInput(RecipeCardData card) {
+        return new RecipeData(
                 card.id,
                 card.name,
                 card.countryCode,

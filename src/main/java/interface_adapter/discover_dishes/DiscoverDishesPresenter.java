@@ -47,7 +47,7 @@ public class DiscoverDishesPresenter implements DiscoverDishesOutputBoundary {
     @Override
     public void prepareSuccessView(DiscoverDishesOutputData outputData) {
         discoverDishesViewModel.notifyStateChanged(
-                DishCardMapper.toCard(outputData.getDish()), outputData.getIndexOfDish());
+                RecipeCardMapper.toCard(outputData.getDish()), outputData.getIndexOfDish());
     }
 
     /**

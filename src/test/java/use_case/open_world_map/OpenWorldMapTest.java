@@ -1,6 +1,7 @@
 package use_case.open_world_map;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import data_access.FilePassportDataAccessObject;
 import data_access.FileUserDataAccessObject;

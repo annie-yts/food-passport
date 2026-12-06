@@ -1,6 +1,9 @@
 package entities;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import org.junit.jupiter.api.Test;
 
@@ -20,7 +23,7 @@ class UserFactoryTest {
     }
 
     @Test
-    void eachNewUserGetsADifferentId() {
+    void eachNewUserGetsDistinctId() {
         final User first = factory.create("arnab", "pw");
         final User second = factory.create("arnab", "pw");
 

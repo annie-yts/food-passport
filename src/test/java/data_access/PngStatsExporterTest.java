@@ -1,6 +1,9 @@
 package data_access;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -37,7 +40,7 @@ class PngStatsExporterTest {
     }
 
     @Test
-    void writesAPngImage() throws IOException {
+    void writesPngImage() throws IOException {
         final Path file = Files.createTempDirectory("food-passport-test").resolve("card.png");
 
         new PngStatsExporter().export(sampleStats(), file.toString());
@@ -108,7 +111,7 @@ class PngStatsExporterTest {
         final String fitted =
                 PngStatsExporter.fitText(g, "1.  Central African Republic and much more", 120);
 
-        assertTrue(fitted.endsWith("\u2026"));
+        assertTrue(fitted.endsWith("…"));
         assertTrue(g.getFontMetrics().stringWidth(fitted) <= 120);
         assertEquals("Japan", PngStatsExporter.fitText(g, "Japan", 120));
     }

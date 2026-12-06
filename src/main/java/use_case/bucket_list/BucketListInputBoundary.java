@@ -1,7 +1,7 @@
 package use_case.bucket_list;
 
 import java.util.List;
-import use_case.DishData;
+import use_case.RecipeData;
 
 /** Defines operations for changing and reading one user's saved dishes. */
 public interface BucketListInputBoundary {
@@ -18,7 +18,7 @@ public interface BucketListInputBoundary {
      * @param userId stable ID of the passport owner
      * @param dishes dishes in the order their membership flags are needed
      */
-    void loadSavedStatuses(String userId, List<DishData> dishes);
+    void loadSavedStatuses(String userId, List<RecipeData> dishes);
 
     /**
      * Requests the saved dishes and their save dates for the user.

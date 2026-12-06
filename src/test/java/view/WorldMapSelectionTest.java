@@ -1,6 +1,9 @@
 package view;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import data_access.WorldmapAccessObject;
 import entities.CountryGraph;
@@ -98,7 +101,7 @@ class WorldMapSelectionTest {
     }
 
     @Test
-    void everyBundledShapeHasARegionAndReadableOfflineFlag() throws Exception {
+    void everyBundledShapeHasRegionAndReadableOfflineFlag() throws Exception {
         for (CountryGraph shape : new WorldmapAccessObject().getCountryGraph("/worldmap.geojson")) {
             assertFalse(shape.getRegion().isBlank(), shape.getName());
             String path =
@@ -121,14 +124,14 @@ class WorldMapSelectionTest {
                     view.addDiscoverDishesButton(code -> discoverSelections.add(code));
                     BorderLayout layout = (BorderLayout) view.getLayout();
                     JPanel navigation = (JPanel) layout.getLayoutComponent(BorderLayout.SOUTH);
-                    JButton discover =
+                    final JButton discover =
                             Arrays.stream(navigation.getComponents())
                                     .filter(JButton.class::isInstance)
                                     .map(JButton.class::cast)
                                     .filter(button -> "Discover Dishes".equals(button.getText()))
                                     .findFirst()
                                     .orElseThrow();
-                    JPanel sidebar = (JPanel) layout.getLayoutComponent(BorderLayout.EAST);
+                    final JPanel sidebar = (JPanel) layout.getLayoutComponent(BorderLayout.EAST);
                     JPanel area = (JPanel) layout.getLayoutComponent(BorderLayout.CENTER);
                     WorldMapPanel map = (WorldMapPanel) area.getComponent(0);
                     map.setSize(720, 360);

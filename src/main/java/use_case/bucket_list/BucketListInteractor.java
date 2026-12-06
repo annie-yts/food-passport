@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import use_case.DishData;
+import use_case.RecipeData;
 
 /** Loads saved dishes and persists membership changes in the owning user's passport. */
 public class BucketListInteractor implements BucketListInputBoundary {
@@ -58,10 +58,10 @@ public class BucketListInteractor implements BucketListInputBoundary {
      * @param dishes dishes in the order their membership flags are needed
      */
     @Override
-    public void loadSavedStatuses(String userId, List<DishData> dishes) {
+    public void loadSavedStatuses(String userId, List<RecipeData> dishes) {
         Passport passport = passports.getPassport(userId);
         List<Boolean> saved = new ArrayList<>();
-        for (DishData dish : dishes) {
+        for (RecipeData dish : dishes) {
             saved.add(findItem(passport, dish) != null);
         }
         presenter.presentSavedStatuses(saved);
@@ -76,7 +76,7 @@ public class BucketListInteractor implements BucketListInputBoundary {
     public void loadItems(String userId) {
         List<BucketListEntry> entries = new ArrayList<>();
         for (BucketListItem item : passports.getPassport(userId).getBucketList()) {
-            entries.add(new BucketListEntry(new DishData(item.getDish()), item.getAddedOn()));
+            entries.add(new BucketListEntry(new RecipeData(item.getDish()), item.getAddedOn()));
         }
         presenter.presentItems(entries);
     }
@@ -88,7 +88,7 @@ public class BucketListInteractor implements BucketListInputBoundary {
      * @param dish recipe associated with this operation
      * @return the matching saved item, or null if absent
      */
-    private static BucketListItem findItem(Passport passport, DishData dish) {
+    private static BucketListItem findItem(Passport passport, RecipeData dish) {
         for (BucketListItem item : passport.getBucketList()) {
             Dish stored = item.getDish();
             if (stored.getId() != null

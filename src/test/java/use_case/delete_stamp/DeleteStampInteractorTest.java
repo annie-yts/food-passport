@@ -1,6 +1,9 @@
 package use_case.delete_stamp;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import entities.Dish;
 import entities.DishStamp;
@@ -77,7 +80,7 @@ class DeleteStampInteractorTest {
     }
 
     @Test
-    void deletingAStampRemovesItAndSaves() {
+    void deletingOneStampRemovesItAndSaves() {
         interactor.execute(new DeleteStampInputData("arnab", "s2"));
 
         assertEquals("arnab", presenter.success.getUsername());
@@ -88,7 +91,7 @@ class DeleteStampInteractorTest {
     }
 
     @Test
-    void deletingACountrysOnlyStampMeansItIsNoLongerTried() {
+    void deletingTheOnlyStampMakesCountryUntried() {
         interactor.execute(new DeleteStampInputData("arnab", "s3"));
 
         assertFalse(passport.hasTried("BGD"));

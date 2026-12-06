@@ -1,6 +1,9 @@
 package use_case.bucket_list;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import data_access.FilePassportDataAccessObject;
 import entities.BucketListItem;
@@ -16,7 +19,7 @@ import java.time.LocalDate;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import use_case.DishData;
+import use_case.RecipeData;
 
 class BucketListInteractorTest implements BucketListOutputBoundary {
     private List<Boolean> savedStatuses;
@@ -32,7 +35,7 @@ class BucketListInteractorTest implements BucketListOutputBoundary {
         items = entries;
     }
 
-    private boolean isSaved(BucketListInteractor interactor, String userId, DishData dish) {
+    private boolean isSaved(BucketListInteractor interactor, String userId, RecipeData dish) {
         interactor.loadSavedStatuses(userId, List.of(dish));
         return savedStatuses.get(0);
     }
@@ -44,8 +47,8 @@ class BucketListInteractorTest implements BucketListOutputBoundary {
 
     @TempDir Path directory;
 
-    private final DishData dish =
-            new DishData(
+    private final RecipeData dish =
+            new RecipeData(
                     new Dish(
                             "100",
                             "Soup",
@@ -77,7 +80,7 @@ class BucketListInteractorTest implements BucketListOutputBoundary {
         storage.savePassport(passport);
 
         BucketListInteractor bucketList = new BucketListInteractor(storage, this);
-        LocalDate beforeSave = LocalDate.now();
+        final LocalDate beforeSave = LocalDate.now();
         bucketList.setSaved(new BucketListInputData("andy", dish, true));
         bucketList.setSaved(new BucketListInputData("andy", dish, true));
 
@@ -114,13 +117,15 @@ class BucketListInteractorTest implements BucketListOutputBoundary {
         passport.addToBucketList(new BucketListItem("old-item", legacy, originalDate));
         storage.savePassport(passport);
         BucketListInteractor bucketList = open();
-        DishData refreshed = new DishData(new Dish("200", "Pasta", "ITA", null, null, null, false));
+        RecipeData refreshed =
+                new RecipeData(new Dish("200", "Pasta", "ITA", null, null, null, false));
         bucketList.setSaved(new BucketListInputData("andy", refreshed, true));
         assertEquals(originalDate, items(bucketList, "andy").get(0).addedOn);
         assertTrue(isSaved(bucketList, "andy", refreshed));
         bucketList.setSaved(new BucketListInputData("andy", dish, true));
-        DishData other =
-                new DishData(new Dish("300", dish.name, dish.countryCode, null, null, null, false));
+        RecipeData other =
+                new RecipeData(
+                        new Dish("300", dish.name, dish.countryCode, null, null, null, false));
         assertFalse(isSaved(bucketList, "andy", other));
         assertEquals(2, items(bucketList, "andy").size());
     }

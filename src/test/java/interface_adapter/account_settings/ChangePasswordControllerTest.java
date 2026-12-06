@@ -1,6 +1,6 @@
 package interface_adapter.account_settings;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 import use_case.change_password.ChangePasswordInputData;

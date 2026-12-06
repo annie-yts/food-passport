@@ -1,6 +1,7 @@
-package interface_adapter.discover_dishes;
+package interface_adapter.open_discover_dishes;
 
 import interface_adapter.ViewManagerModel;
+import interface_adapter.discover_dishes.DiscoverDishesViewModel;
 import interface_adapter.login.LoginViewModel;
 import use_case.open_discover_dishes.OpenDiscoverDishesOutputBoundary;
 

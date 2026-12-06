@@ -1,7 +1,7 @@
 package view;
 
 import interface_adapter.bucket_list.BucketListController;
-import interface_adapter.bucket_list.SavedDish;
+import interface_adapter.bucket_list.SavedRecipe;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridLayout;
@@ -31,7 +31,7 @@ public class BucketListDialog extends JDialog {
             String userId,
             BucketListController controller,
             Map<String, String> countries,
-            List<SavedDish> items,
+            List<SavedRecipe> items,
             Runnable onChange) {
         super(owner, "My Bucket List", ModalityType.APPLICATION_MODAL);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -54,10 +54,10 @@ public class BucketListDialog extends JDialog {
             String userId,
             BucketListController controller,
             Map<String, String> countries,
-            List<SavedDish> items,
+            List<SavedRecipe> items,
             Runnable onChange) {
         JPanel rows = new JPanel(new GridLayout(0, 1, 0, 8));
-        for (SavedDish item : items) {
+        for (SavedRecipe item : items) {
             JPanel row = new JPanel(new BorderLayout(0, 3));
             String country = countries.getOrDefault(item.dish.countryCode, item.dish.countryCode);
             DishCardPanel card =

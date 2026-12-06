@@ -1,6 +1,7 @@
 package interface_adapter.account_settings;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import interface_adapter.ViewManagerModel;
 import interface_adapter.home.HomeViewModel;
@@ -36,7 +37,7 @@ class DeleteAccountPresenterTest {
     }
 
     @Test
-    void confirmAsksTheViewForAFinalConfirmation() {
+    void confirmRequestsFinalConfirmationFromView() {
         presenter.prepareConfirmView();
 
         assertTrue(accountSettingsViewModel.getState().isConfirmDelete());

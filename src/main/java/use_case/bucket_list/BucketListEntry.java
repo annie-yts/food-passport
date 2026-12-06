@@ -1,11 +1,11 @@
 package use_case.bucket_list;
 
 import java.time.LocalDate;
-import use_case.DishData;
+import use_case.RecipeData;
 
 /** A saved card and the date it was added to this passport. */
 public final class BucketListEntry {
-    public final DishData dish;
+    public final RecipeData dish;
     public final LocalDate addedOn;
 
     /**
@@ -14,7 +14,7 @@ public final class BucketListEntry {
      * @param dish recipe associated with this operation
      * @param addedOn date the user saved the dish
      */
-    public BucketListEntry(DishData dish, LocalDate addedOn) {
+    public BucketListEntry(RecipeData dish, LocalDate addedOn) {
         this.dish = dish;
         this.addedOn = addedOn;
     }

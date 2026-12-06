@@ -10,6 +10,7 @@ import java.util.Optional;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
+/** Tests nearby restaurant searches with controlled geocoding and restaurant results. */
 public class FindRestaurantsInteractorTest {
 
     private static class RecordingPresenter implements FindRestaurantsOutputBoundary {
