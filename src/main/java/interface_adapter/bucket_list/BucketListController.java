@@ -1,6 +1,6 @@
 package interface_adapter.bucket_list;
 
-import interface_adapter.discover_dishes.DishCardData;
+import interface_adapter.discover_dishes.RecipeCardData;
 import interface_adapter.discover_dishes.DishCardMapper;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -27,7 +27,7 @@ public class BucketListController {
      * @param dish recipe associated with this operation
      * @param saved whether the dish should be saved
      */
-    public void setSaved(String userId, DishCardData dish, boolean saved) {
+    public void setSaved(String userId, RecipeCardData dish, boolean saved) {
         bucketList.setSaved(new BucketListInputData(userId, DishCardMapper.toInput(dish), saved));
     }
 
@@ -37,7 +37,7 @@ public class BucketListController {
      * @param userId stable ID of the passport owner
      * @param dishes dishes in the order their membership flags are needed
      */
-    public void loadSavedStatuses(String userId, List<DishCardData> dishes) {
+    public void loadSavedStatuses(String userId, List<RecipeCardData> dishes) {
         bucketList.loadSavedStatuses(
                 userId, dishes.stream().map(DishCardMapper::toInput).collect(Collectors.toList()));
     }

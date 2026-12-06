@@ -1,7 +1,7 @@
 package use_case.discover_dishes;
 
 import entities.Dish;
-import use_case.DishData;
+import use_case.RecipeData;
 
 /** Selects up to six matching dishes for a requested page and reports the search outcome. */
 public class DiscoverDishesInteractor implements DiscoverDishesInputBoundary {
@@ -43,7 +43,7 @@ public class DiscoverDishesInteractor implements DiscoverDishesInputBoundary {
                 int dishIndex = 0;
                 for (int i = dishStartIndex; (i < dishStartIndex + 6) && i < dishes.length; i++) {
                     DiscoverDishesOutputData result =
-                            new DiscoverDishesOutputData(new DishData(dishes[i]), dishIndex);
+                            new DiscoverDishesOutputData(new RecipeData(dishes[i]), dishIndex);
                     discoverDishesPresenter.prepareSuccessView(result);
                     dishIndex++;
                 }

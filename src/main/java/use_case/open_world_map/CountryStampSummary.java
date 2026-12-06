@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.stream.Collectors;
-import use_case.DishData;
+import use_case.RecipeData;
 
 /** A snapshot of one country's stamps, in the order recorded in the passport. */
 public final class CountryStampSummary {
@@ -32,7 +32,7 @@ public final class CountryStampSummary {
     /** One stamp, as the map's side panel needs it. */
     public static final class Stamp {
         public final String id;
-        public final DishData dish;
+        public final RecipeData dish;
         public final LocalDate date;
         public final PlaceType placeType;
         public final int rating;
@@ -41,7 +41,7 @@ public final class CountryStampSummary {
 
         private Stamp(DishStamp stamp) {
             id = stamp.getId();
-            dish = new DishData(stamp.getDish());
+            dish = new RecipeData(stamp.getDish());
             date = stamp.getDate();
             placeType = stamp.getPlaceType();
             rating = stamp.getRating();

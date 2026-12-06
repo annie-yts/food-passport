@@ -22,14 +22,14 @@ public class DiscoverDishesViewModel {
 
     private final List<DiscoverDishesViewModelListener> listeners = new ArrayList<>();
 
-    private DiscoverDishesState state = new DiscoverDishesState();
+    private DiscoverSearchState state = new DiscoverSearchState();
 
     /**
      * Supplies the search and display state shared with the Discover view.
      *
      * @return the current Discover state
      */
-    public DiscoverDishesState getState() {
+    public DiscoverSearchState getState() {
         return this.state;
     }
 
@@ -38,7 +38,7 @@ public class DiscoverDishesViewModel {
      *
      * @param state replacement Discover state
      */
-    public void setState(DiscoverDishesState state) {
+    public void setState(DiscoverSearchState state) {
         this.state = state;
     }
 
@@ -68,7 +68,7 @@ public class DiscoverDishesViewModel {
      * @param dish recipe associated with this operation
      * @param dishIndex zero-based card position within the results page
      */
-    public void notifyStateChanged(DishCardData dish, int dishIndex) {
+    public void notifyStateChanged(RecipeCardData dish, int dishIndex) {
         for (DiscoverDishesViewModelListener listener : listeners) {
             listener.stateChanged(dish, dishIndex);
         }

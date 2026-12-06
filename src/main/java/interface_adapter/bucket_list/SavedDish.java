@@ -1,11 +1,11 @@
 package interface_adapter.bucket_list;
 
-import interface_adapter.discover_dishes.DishCardData;
+import interface_adapter.discover_dishes.RecipeCardData;
 import java.time.LocalDate;
 
 /** Pairs a displayable dish card with the date the user saved it. */
 public final class SavedDish {
-    public final DishCardData dish;
+    public final RecipeCardData dish;
     public final LocalDate addedOn;
 
     /**
@@ -14,7 +14,7 @@ public final class SavedDish {
      * @param dish recipe associated with this operation
      * @param addedOn date the user saved the dish
      */
-    public SavedDish(DishCardData dish, LocalDate addedOn) {
+    public SavedDish(RecipeCardData dish, LocalDate addedOn) {
         this.dish = dish;
         this.addedOn = addedOn;
     }
