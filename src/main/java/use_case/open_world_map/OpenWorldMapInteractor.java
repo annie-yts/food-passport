@@ -30,13 +30,25 @@ public final class OpenWorldMapInteractor implements OpenWorldMapInputBoundary {
             presenter.requireLogin();
             return;
         }
-        Map<String, CountryStampSummary> countries =
+        Map<String, WorldMapCountryOutputData> countries =
                 passport.get().getStamps().stream()
                         .collect(
                                 Collectors.groupingBy(
                                         DishStamp::getCountryCode,
                                         Collectors.collectingAndThen(
-                                                Collectors.toList(), CountryStampSummary::new)));
+                                                Collectors.mapping(OpenWorldMapInteractor::toStamp,
+                                                        Collectors.toList()),
+                                                WorldMapCountryOutputData::new)));
         presenter.openMap(countries);
+    }
+
+    private static WorldMapCountryOutputData.Stamp toStamp(DishStamp stamp) {
+        return new WorldMapCountryOutputData.Stamp(
+                stamp.getDish().getName(),
+                stamp.getDate(),
+                stamp.getPlaceType().name(),
+                stamp.getRating(),
+                stamp.getNotes(),
+                stamp.getRestaurantName());
     }
 }

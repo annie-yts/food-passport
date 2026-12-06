@@ -9,7 +9,7 @@ public interface OpenWorldMapOutputBoundary {
      *
      * @param countries each tried country's stamp summary, by ISO code
      */
-    void openMap(Map<String, CountryStampSummary> countries);
+    void openMap(Map<String, WorldMapCountryOutputData> countries);
 
     /** Sends the user to log in because nobody is signed in. */
     void requireLogin();

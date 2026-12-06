@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
-import use_case.open_world_map.CountryStampSummary;
 import use_case.open_world_map.OpenWorldMapOutputBoundary;
+import use_case.open_world_map.WorldMapCountryOutputData;
 
 /** Presenter for the Open World Map use case: formats each country's stamps for the map. */
 public final class OpenWorldMapPresenter implements OpenWorldMapOutputBoundary {
@@ -27,7 +27,7 @@ public final class OpenWorldMapPresenter implements OpenWorldMapOutputBoundary {
     }
 
     @Override
-    public void openMap(Map<String, CountryStampSummary> countries) {
+    public void openMap(Map<String, WorldMapCountryOutputData> countries) {
         Map<String, CountrySummary> shown = new HashMap<>();
         countries.forEach((code, summary) -> shown.put(code, toView(summary)));
         model.setCountries(shown);
@@ -43,7 +43,7 @@ public final class OpenWorldMapPresenter implements OpenWorldMapOutputBoundary {
     /**
      * Formats one country's summary as text for the view, so the view never sees a use-case class.
      */
-    private static CountrySummary toView(CountryStampSummary summary) {
+    private static CountrySummary toView(WorldMapCountryOutputData summary) {
         if (summary.stamps.isEmpty()) {
             return CountrySummary.UNTRIED;
         }
@@ -51,9 +51,9 @@ public final class OpenWorldMapPresenter implements OpenWorldMapOutputBoundary {
                 summary.stamps.stream()
                         .map(
                                 stamp -> {
-                                    String place = stamp.placeType.name();
+                                    String place = stamp.placeType;
                                     return new CountrySummary.StampLine(
-                                            stamp.dish.name,
+                                            stamp.dishName,
                                             stamp.date.toString(),
                                             stamp.rating + "/5",
                                             place.charAt(0)
