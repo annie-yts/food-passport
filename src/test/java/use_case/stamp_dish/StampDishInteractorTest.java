@@ -2,6 +2,7 @@ package use_case.stamp_dish;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import entities.DishStamp;
 import entities.Passport;
 import entities.PlaceType;
 import java.time.Clock;
@@ -75,7 +76,7 @@ class StampDishInteractorTest {
                 null,
                 null,
                 date,
-                PlaceType.HOME,
+                "HOME",
                 rating,
                 "",
                 "");
@@ -210,6 +211,29 @@ class StampDishInteractorTest {
         interactorOn20261204().execute(input("53191", "Pad Thai", "THA", "2026-12-05", 5));
 
         assertNotNull(presenter.lastError);
+        assertNull(presenter.lastSuccess);
+    }
+
+    @Test
+    void placeTextIsSavedAsPlaceType() {
+        interactor.execute(
+            new StampDishInputData(
+                "demo-user", "53191", "Pad Thai", "THA", null, null, "2026-11-01",
+                "RESTAURANT", 5, "", "Sid's Cafe"));
+
+        assertNull(presenter.lastError);
+        DishStamp stamp = dataAccess.passports.get("demo-user").getStamps().get(0);
+        assertEquals(PlaceType.RESTAURANT, stamp.getPlaceType());
+    }
+
+    @Test
+    void unknownPlaceIsRejected() {
+        interactor.execute(
+            new StampDishInputData(
+                "demo-user", "53191", "Pad Thai", "THA", null, null, "2026-11-01",
+                "SPACE", 5, "", ""));
+
+        assertEquals("Pick where you ate it.", presenter.lastError);
         assertNull(presenter.lastSuccess);
     }
 }

@@ -3,6 +3,7 @@ package use_case.stamp_dish;
 import entities.Dish;
 import entities.DishStamp;
 import entities.Passport;
+import entities.PlaceType;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -77,6 +78,13 @@ public class StampDishInteractor implements StampDishInputBoundary {
             presenter.prepareFailView("Invalid date. Date can't be in the future.");
             return;
         }
+        PlaceType placeType;
+        try {
+            placeType = PlaceType.valueOf(input.getPlaceType());
+        } catch (IllegalArgumentException | NullPointerException e) {
+            presenter.prepareFailView("Pick where you ate it.");
+            return;
+        }
         boolean manual = input.getDishId() == null;
         String dishId;
         if (manual) {
@@ -102,7 +110,7 @@ public class StampDishInteractor implements StampDishInputBoundary {
                         UUID.randomUUID().toString(),
                         dish,
                         date,
-                        input.getPlaceType(),
+                        placeType,
                         input.getRating(),
                         input.getNotes(),
                         input.getRestaurantName());
