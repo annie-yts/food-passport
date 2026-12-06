@@ -2,6 +2,7 @@ package data_access;
 
 import java.util.Map;
 import use_case.open_add_stamp.OpenAddStampCountryDataAccessInterface;
+import use_case.search_dish.SearchDishCountryDataAccessInterface;
 import use_case.stamp_dish.CountryListDataAccessInterface;
 
 /**
@@ -9,7 +10,9 @@ import use_case.stamp_dish.CountryListDataAccessInterface;
  * it through {@link CountryMapping}.
  */
 public class FileCountryListDataAccessObject
-    implements CountryListDataAccessInterface, OpenAddStampCountryDataAccessInterface {
+    implements CountryListDataAccessInterface,
+    OpenAddStampCountryDataAccessInterface,
+    SearchDishCountryDataAccessInterface {
     private final CountryMapping countryMapping;
 
     /**
