@@ -17,7 +17,6 @@ public class FindRestaurantsViewModel {
     public static final String SEARCH_BUTTON_LABEL = "Search";
     public static final String BACK_BUTTON_LABEL = "Home";
     public static final String BACK_TO_DISCOVER_BUTTON_LABEL = "Back to Dishes";
-    public static final String EMPTY_MESSAGE = "No restaurants found. Try a bigger radius.";
 
     private static final Map<String, String> DEMONYMS = Map.of(
             "Mexico", "Mexican", "Italy", "Italian", "Japan", "Japanese",

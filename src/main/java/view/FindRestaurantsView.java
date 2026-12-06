@@ -213,6 +213,13 @@ public class FindRestaurantsView extends JPanel implements FindRestaurantsViewMo
     }
 
     private void showMessage(String text) {
+        messageLabel.setForeground(Color.GRAY);
+        messageLabel.setText(text);
+        cards.show(resultsPanel, MESSAGE_CARD);
+    }
+
+    private void showError(String text) {
+        messageLabel.setForeground(Color.RED);
         messageLabel.setText(text);
         cards.show(resultsPanel, MESSAGE_CARD);
     }
@@ -258,10 +265,7 @@ public class FindRestaurantsView extends JPanel implements FindRestaurantsViewMo
                     get();
                 } catch (InterruptedException | ExecutionException ex) {
                     listModel.clear();
-                    showMessage(
-                            FindRestaurantsViewModel.initialMessage(
-                                    namesByCode.get(viewModel.getState().getIsoCode())));
-                    errorLabel.setText("Something went wrong. Please try again.");
+                    showError("Something went wrong. Please try again.");
                 }
             }
         }.execute();
@@ -322,20 +326,22 @@ public class FindRestaurantsView extends JPanel implements FindRestaurantsViewMo
         }
 
         final List<String> lines = state.getResultLines();
+        final String error = state.getErrorMessage();
         listModel.clear();
         lines.forEach(listModel::addElement);
         final boolean searched = !state.getMatchedLocation().isEmpty();
         if (!lines.isEmpty()) {
             cards.show(resultsPanel, LIST_CARD);
-        } else if (searched) {
-            showMessage(FindRestaurantsViewModel.EMPTY_MESSAGE);
+        } else if (!error.isEmpty()) {
+            showError(error);
         } else {
             showMessage(
                     FindRestaurantsViewModel.initialMessage(
                             namesByCode.get(state.getIsoCode())));
         }
 
-        errorLabel.setText(state.getErrorMessage().isEmpty() ? " " : state.getErrorMessage());
+        // the error already shows in the middle when there are no results
+        errorLabel.setText(!lines.isEmpty() && !error.isEmpty() ? error : " ");
         matchedLabel.setText(
                 searched
                         ? "Searching near: " + state.getMatchedLocation()
