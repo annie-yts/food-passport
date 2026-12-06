@@ -16,7 +16,7 @@ public interface DiscoverDishesViewModelListener {
      * @param dish recipe associated with this operation
      * @param dishIndex zero-based card position within the results page
      */
-    void stateChanged(DishCardData dish, int dishIndex);
+    void stateChanged(RecipeCardData dish, int dishIndex);
 
     /**
      * Reports that the search returned no matching dishes.

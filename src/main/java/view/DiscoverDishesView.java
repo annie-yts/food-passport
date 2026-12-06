@@ -4,10 +4,10 @@ import interface_adapter.bucket_list.BucketListController;
 import interface_adapter.bucket_list.BucketListViewModel;
 import interface_adapter.bucket_list.SavedDish;
 import interface_adapter.discover_dishes.DiscoverDishesController;
-import interface_adapter.discover_dishes.DiscoverDishesState;
+import interface_adapter.discover_dishes.DiscoverSearchState;
 import interface_adapter.discover_dishes.DiscoverDishesViewModel;
 import interface_adapter.discover_dishes.DiscoverDishesViewModelListener;
-import interface_adapter.discover_dishes.DishCardData;
+import interface_adapter.discover_dishes.RecipeCardData;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -173,7 +173,7 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
                         int index = countryList.getSelectedIndex();
                         if (index >= 0 && !e.getValueIsAdjusting()) {
                             // update current state
-                            DiscoverDishesState currentState = discoverDishesViewModel.getState();
+                            DiscoverSearchState currentState = discoverDishesViewModel.getState();
                             currentState.setSearchTarget(countryCodes.get(index));
                             currentState.setSearchByDish(false);
                             discoverDishesViewModel.setState(currentState);
@@ -197,13 +197,13 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
                         if (!dishName.isEmpty() || countryList.isSelectionEmpty()) {
                             countryList.clearSelection();
                             selectCountry.setText(DiscoverDishesViewModel.COUNTRY_LABEL);
-                            DiscoverDishesState currentState = discoverDishesViewModel.getState();
+                            DiscoverSearchState currentState = discoverDishesViewModel.getState();
                             currentState.setSearchTarget(dishName);
                             currentState.setSearchByDish(!dishName.isEmpty());
                             discoverDishesViewModel.setState(currentState);
                         }
 
-                        DiscoverDishesState currentState = discoverDishesViewModel.getState();
+                        DiscoverSearchState currentState = discoverDishesViewModel.getState();
                         // delete previous panels
                         for (int i = 0; i < 6; i++) {
                             if (dishPanels[i] != null) {
@@ -249,7 +249,7 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
                      */
                     public void actionPerformed(ActionEvent evt) {
 
-                        DiscoverDishesState currentState = discoverDishesViewModel.getState();
+                        DiscoverSearchState currentState = discoverDishesViewModel.getState();
                         // delete previous panels
                         for (int i = 0; i < 6; i++) {
                             if (dishPanels[i] != null) {
@@ -273,7 +273,7 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
                      * @param evt button or text-field action event
                      */
                     public void actionPerformed(ActionEvent evt) {
-                        DiscoverDishesState currentState = discoverDishesViewModel.getState();
+                        DiscoverSearchState currentState = discoverDishesViewModel.getState();
                         if (currentState.getPage() > 1) {
                             int newPage = currentState.getPage() - 1;
                             currPage.setText(String.valueOf(newPage));
@@ -305,7 +305,7 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
                      * @param evt button or text-field action event
                      */
                     public void actionPerformed(ActionEvent evt) {
-                        DiscoverDishesState currentState = discoverDishesViewModel.getState();
+                        DiscoverSearchState currentState = discoverDishesViewModel.getState();
                         int newPage = currentState.getPage() + 1;
                         currPage.setText(String.valueOf(newPage));
                         currentState.setPage(newPage);
@@ -360,7 +360,7 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
                                                 + (text == null ? "" : text)
                                                 + current.substring(offset + length);
 
-                                DiscoverDishesState currentState =
+                                DiscoverSearchState currentState =
                                         discoverDishesViewModel.getState();
                                 if (next.matches("[1-9][0-9]*")) {
                                     super.replace(fb, offset, length, text, attrs);
@@ -466,7 +466,7 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
             }
         }
         Arrays.fill(dishPanels, null);
-        DiscoverDishesState initial = new DiscoverDishesState();
+        DiscoverSearchState initial = new DiscoverSearchState();
         discoverDishesViewModel.setState(initial);
         countryList.clearSelection();
         selectCountry.setText(DiscoverDishesViewModel.COUNTRY_LABEL);
@@ -549,7 +549,7 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
      * @param dishIndex zero-based card position within the results page
      */
     @Override
-    public void stateChanged(DishCardData dish, int dishIndex) {
+    public void stateChanged(RecipeCardData dish, int dishIndex) {
         if (dishIndex == 0) {
             shownDishCountryCode = dish.countryCode;
         }
@@ -643,7 +643,7 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
     public void setOnFindRestaurants(Consumer<String> onClick) {
         viewRestaurants.addActionListener(
                 evt -> {
-                    final DiscoverDishesState state = discoverDishesViewModel.getState();
+                    final DiscoverSearchState state = discoverDishesViewModel.getState();
                     final String code =
                             state.getSearchByDish()
                                     ? shownDishCountryCode

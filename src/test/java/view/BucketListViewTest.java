@@ -13,7 +13,7 @@ import interface_adapter.bucket_list.BucketListViewModel;
 import interface_adapter.discover_dishes.DiscoverDishesController;
 import interface_adapter.discover_dishes.DiscoverDishesPresenter;
 import interface_adapter.discover_dishes.DiscoverDishesViewModel;
-import interface_adapter.discover_dishes.DishCardData;
+import interface_adapter.discover_dishes.RecipeCardData;
 import interface_adapter.open_discover_dishes.OpenDiscoverDishesPresenter;
 import interface_adapter.login.LoginViewModel;
 import java.awt.Color;
@@ -30,7 +30,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 import org.junit.jupiter.api.Test;
-import use_case.DishData;
+import use_case.RecipeData;
 import use_case.bucket_list.BucketListInteractor;
 import use_case.discover_dishes.DiscoverDishesInputData;
 import use_case.discover_dishes.DiscoverDishesOutputData;
@@ -106,7 +106,7 @@ class BucketListViewTest {
                     model.getState().setSearchTarget("Soup");
                     model.getState().setSearchByDish(true);
                     view.stateChanged(
-                            new DishCardData("1", "Soup", "ITA", null, null, "", false), 0);
+                            new RecipeCardData("1", "Soup", "ITA", null, null, "", false), 0);
 
                     view.resetSearch("ITA");
 
@@ -163,7 +163,7 @@ class BucketListViewTest {
                             DiscoverDishesViewModel.VIEW_NAME, navigation.getCurrentViewName());
                     new DiscoverDishesPresenter(model)
                             .prepareSuccessView(
-                                    new DiscoverDishesOutputData(new DishData(dish), 0));
+                                    new DiscoverDishesOutputData(new RecipeData(dish), 0));
                     DishCardPanel card =
                             Arrays.stream(view.getComponents())
                                     .filter(c -> c instanceof DishCardPanel)
@@ -211,8 +211,8 @@ class BucketListViewTest {
                             new DiscoverDishesView(model, countries, controller, bucketModel);
                     view.openForUser("andy");
                     for (int i = 0; i < 8; i++) {
-                        DishCardData dish =
-                                new DishCardData(
+                        RecipeCardData dish =
+                                new RecipeCardData(
                                         "id" + i,
                                         "Dish " + i,
                                         "ITA",

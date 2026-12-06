@@ -1,6 +1,6 @@
 package view;
 
-import interface_adapter.discover_dishes.DishCardData;
+import interface_adapter.discover_dishes.RecipeCardData;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -14,7 +14,7 @@ import javax.swing.SwingUtilities;
 
 /** Displays a recipe preview with actions to read the recipe and change its saved status. */
 public class DishCardPanel extends JPanel {
-    private final DishCardData dish;
+    private final RecipeCardData dish;
     private final JButton star = new JButton();
     private boolean saved;
 
@@ -27,7 +27,7 @@ public class DishCardPanel extends JPanel {
      * @param saveChange callback receiving the requested star state
      */
     public DishCardPanel(
-            DishCardData dish, String countryName, boolean saved, Consumer<Boolean> saveChange) {
+            RecipeCardData dish, String countryName, boolean saved, Consumer<Boolean> saveChange) {
         this.dish = dish;
         setLayout(null);
         setPreferredSize(new Dimension(270, 180));
@@ -87,7 +87,7 @@ public class DishCardPanel extends JPanel {
      *
      * @return the associated recipe
      */
-    public DishCardData getDish() {
+    public RecipeCardData getDish() {
         return dish;
     }
 

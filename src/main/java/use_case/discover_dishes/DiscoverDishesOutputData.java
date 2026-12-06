@@ -1,10 +1,10 @@
 package use_case.discover_dishes;
 
-import use_case.DishData;
+import use_case.RecipeData;
 
 /** Pairs one recipe with its position on the requested results page. */
 public final class DiscoverDishesOutputData {
-    private final DishData dish;
+    private final RecipeData dish;
     private final int indexOfDish;
 
     /**
@@ -13,7 +13,7 @@ public final class DiscoverDishesOutputData {
      * @param dish recipe associated with this operation
      * @param indexOfDish zero-based position on the results page
      */
-    public DiscoverDishesOutputData(DishData dish, int indexOfDish) {
+    public DiscoverDishesOutputData(RecipeData dish, int indexOfDish) {
         this.dish = dish;
         this.indexOfDish = indexOfDish;
     }
@@ -23,7 +23,7 @@ public final class DiscoverDishesOutputData {
      *
      * @return the associated recipe
      */
-    public DishData getDish() {
+    public RecipeData getDish() {
         return dish;
     }
 

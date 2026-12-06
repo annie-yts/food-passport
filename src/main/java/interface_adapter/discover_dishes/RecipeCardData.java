@@ -1,9 +1,7 @@
-package use_case;
+package interface_adapter.discover_dishes;
 
-import entities.Dish;
-
-/** A dish as it crosses the discovery and bucket-list boundaries. */
-public final class DishData {
+/** A dish displayed in search results or the signed-in user's bucket list. */
+public final class RecipeCardData {
     public final String id;
     public final String name;
     public final String countryCode;
@@ -13,23 +11,7 @@ public final class DishData {
     public final boolean manual;
 
     /**
-     * Captures the recipe fields exchanged between use cases and adapters.
-     *
-     * @param dish recipe associated with this operation
-     */
-    public DishData(Dish dish) {
-        this(
-                dish.getId(),
-                dish.getName(),
-                dish.getCountryCode(),
-                dish.getCategory(),
-                dish.getThumbnailUrl(),
-                dish.getInstruction(),
-                dish.isManual());
-    }
-
-    /**
-     * Captures the recipe fields exchanged between use cases and adapters.
+     * Collects the recipe fields needed to display and save a card.
      *
      * @param id recipe identifier
      * @param name recipe name
@@ -39,7 +21,7 @@ public final class DishData {
      * @param instruction recipe preparation steps when available
      * @param manual whether the user entered the recipe manually
      */
-    public DishData(
+    public RecipeCardData(
             String id,
             String name,
             String countryCode,
@@ -54,14 +36,5 @@ public final class DishData {
         this.imageUrl = imageUrl;
         this.instruction = instruction;
         this.manual = manual;
-    }
-
-    /**
-     * Reconstructs the domain recipe for storage in a passport.
-     *
-     * @return the dish represented by these fields
-     */
-    public Dish toDish() {
-        return new Dish(id, name, countryCode, category, imageUrl, instruction, manual);
     }
 }
