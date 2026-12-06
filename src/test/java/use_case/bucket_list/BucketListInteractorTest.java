@@ -1,6 +1,9 @@
 package use_case.bucket_list;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import data_access.FilePassportDataAccessObject;
 import entities.BucketListItem;
@@ -77,7 +80,7 @@ class BucketListInteractorTest implements BucketListOutputBoundary {
         storage.savePassport(passport);
 
         BucketListInteractor bucketList = new BucketListInteractor(storage, this);
-        LocalDate beforeSave = LocalDate.now();
+        final LocalDate beforeSave = LocalDate.now();
         bucketList.setSaved(new BucketListInputData("andy", dish, true));
         bucketList.setSaved(new BucketListInputData("andy", dish, true));
 
@@ -114,13 +117,15 @@ class BucketListInteractorTest implements BucketListOutputBoundary {
         passport.addToBucketList(new BucketListItem("old-item", legacy, originalDate));
         storage.savePassport(passport);
         BucketListInteractor bucketList = open();
-        RecipeData refreshed = new RecipeData(new Dish("200", "Pasta", "ITA", null, null, null, false));
+        RecipeData refreshed =
+                new RecipeData(new Dish("200", "Pasta", "ITA", null, null, null, false));
         bucketList.setSaved(new BucketListInputData("andy", refreshed, true));
         assertEquals(originalDate, items(bucketList, "andy").get(0).addedOn);
         assertTrue(isSaved(bucketList, "andy", refreshed));
         bucketList.setSaved(new BucketListInputData("andy", dish, true));
         RecipeData other =
-                new RecipeData(new Dish("300", dish.name, dish.countryCode, null, null, null, false));
+                new RecipeData(
+                        new Dish("300", dish.name, dish.countryCode, null, null, null, false));
         assertFalse(isSaved(bucketList, "andy", other));
         assertEquals(2, items(bucketList, "andy").size());
     }

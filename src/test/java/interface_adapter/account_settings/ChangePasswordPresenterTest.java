@@ -1,6 +1,7 @@
 package interface_adapter.account_settings;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import interface_adapter.ViewManagerModel;
 import interface_adapter.profile.ProfileViewModel;

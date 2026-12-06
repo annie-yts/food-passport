@@ -7,7 +7,8 @@ import java.util.OptionalDouble;
 
 /** A snapshot of one country's stamps, in the order recorded in the passport. */
 public final class WorldMapCountryOutputData {
-    public static final WorldMapCountryOutputData UNTRIED = new WorldMapCountryOutputData(List.of());
+    public static final WorldMapCountryOutputData UNTRIED =
+            new WorldMapCountryOutputData(List.of());
 
     public final List<Stamp> stamps;
     public final OptionalDouble averageRating;

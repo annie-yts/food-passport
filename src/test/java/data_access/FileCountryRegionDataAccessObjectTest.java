@@ -1,6 +1,6 @@
 package data_access;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.HashSet;
 import java.util.Map;
@@ -16,7 +16,7 @@ class FileCountryRegionDataAccessObjectTest {
             new FileCountryRegionDataAccessObject(new CountryMapping());
 
     @Test
-    void everyCountryHasARegion() {
+    void everyCountryHasAnAssignedRegion() {
         final Map<String, String> names = countries.getCountryNamesByCode();
         final Map<String, String> regions = countries.getRegionByCode();
 

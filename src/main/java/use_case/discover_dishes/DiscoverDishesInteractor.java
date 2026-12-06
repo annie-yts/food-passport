@@ -15,7 +15,8 @@ public class DiscoverDishesInteractor implements DiscoverDishesInputBoundary {
      * @param discoverDishesPresenter recipient of search results and errors
      */
     public DiscoverDishesInteractor(
-            DiscoverDishesDataAccessInterface mealDbObject, DiscoverDishesOutputBoundary discoverDishesPresenter) {
+            DiscoverDishesDataAccessInterface mealDbObject,
+            DiscoverDishesOutputBoundary discoverDishesPresenter) {
         this.mealDbObject = mealDbObject;
         this.discoverDishesPresenter = discoverDishesPresenter;
     }

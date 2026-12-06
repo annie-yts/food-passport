@@ -1,6 +1,8 @@
 package interface_adapter.profile;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 import use_case.delete_stamp.DeleteStampOutputData;
@@ -12,7 +14,7 @@ class DeleteStampPresenterTest {
     private final DeleteStampPresenter presenter = new DeleteStampPresenter(profileViewModel);
 
     @Test
-    void successConfirmsTheDishAndAsksForAReload() {
+    void successConfirmsTheDishAndRequestsReload() {
         presenter.prepareSuccessView(new DeleteStampOutputData("arnab", "Ramen"));
 
         assertEquals("Deleted your Ramen stamp.", profileViewModel.getState().getMessage());

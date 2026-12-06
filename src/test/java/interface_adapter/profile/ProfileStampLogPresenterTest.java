@@ -1,6 +1,6 @@
 package interface_adapter.profile;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import interface_adapter.ViewManagerModel;
 import java.time.LocalDate;
@@ -61,7 +61,7 @@ class ProfileStampLogPresenterTest {
     }
 
     @Test
-    void detailsListEveryFieldThatHasAValue() {
+    void detailsListEveryPopulatedField() {
         show(
                 Map.of(
                         "Japan",

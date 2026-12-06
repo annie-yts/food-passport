@@ -38,7 +38,8 @@ public class BucketListPresenter implements BucketListOutputBoundary {
     public void presentItems(List<BucketListEntry> items) {
         model.setItems(
                 items.stream()
-                        .map(item -> new SavedRecipe(RecipeCardMapper.toCard(item.dish), item.addedOn))
+                        .map(item -> new SavedRecipe(
+                                RecipeCardMapper.toCard(item.dish), item.addedOn))
                         .collect(Collectors.toList()));
     }
 }

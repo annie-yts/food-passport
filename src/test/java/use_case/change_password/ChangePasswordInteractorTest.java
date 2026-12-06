@@ -1,6 +1,7 @@
 package use_case.change_password;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import data_access.InMemoryUserDataAccessObject;
 import entities.User;

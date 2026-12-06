@@ -39,7 +39,8 @@ public class BucketListController {
      */
     public void loadSavedStatuses(String userId, List<RecipeCardData> dishes) {
         bucketList.loadSavedStatuses(
-                userId, dishes.stream().map(RecipeCardMapper::toInput).collect(Collectors.toList()));
+                userId,
+                dishes.stream().map(RecipeCardMapper::toInput).collect(Collectors.toList()));
     }
 
     /**

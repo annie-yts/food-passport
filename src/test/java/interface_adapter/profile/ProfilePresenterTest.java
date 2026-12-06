@@ -1,6 +1,7 @@
 package interface_adapter.profile;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import interface_adapter.ViewManagerModel;
 import java.time.YearMonth;
@@ -71,7 +72,7 @@ class ProfilePresenterTest {
 
         // Japan has 2 dishes in the tree; Thailand has none there, so it shows no count
         assertEquals(
-                List.of("1. Japan (4.5 / 5 \u00b7 2 stamps)", "2. Thailand (4.0 / 5)"),
+                List.of("1. Japan (4.5 / 5 · 2 stamps)", "2. Thailand (4.0 / 5)"),
                 profileViewModel.getState().getTopRatedLines());
     }
 
