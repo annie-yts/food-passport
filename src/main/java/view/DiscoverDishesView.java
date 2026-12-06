@@ -2,7 +2,7 @@ package view;
 
 import interface_adapter.bucket_list.BucketListController;
 import interface_adapter.bucket_list.BucketListViewModel;
-import interface_adapter.bucket_list.SavedDish;
+import interface_adapter.bucket_list.SavedRecipe;
 import interface_adapter.discover_dishes.DiscoverDishesController;
 import interface_adapter.discover_dishes.DiscoverSearchState;
 import interface_adapter.discover_dishes.DiscoverDishesViewModel;
@@ -523,7 +523,7 @@ public class DiscoverDishesView extends JPanel implements DiscoverDishesViewMode
     private void openBucketList() {
         try {
             bucketList.loadItems(userId);
-            List<SavedDish> items = bucketModel.getItems();
+            List<SavedRecipe> items = bucketModel.getItems();
             BucketListDialog dialog =
                     new BucketListDialog(
                             SwingUtilities.getWindowAncestor(this),

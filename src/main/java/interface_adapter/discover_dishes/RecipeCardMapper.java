@@ -3,9 +3,9 @@ package interface_adapter.discover_dishes;
 import use_case.RecipeData;
 
 /** Converts between recipe data at the use-case boundary and cards displayed by the UI. */
-public final class DishCardMapper {
+public final class RecipeCardMapper {
     /** Restricts construction because the mapping operations are static. */
-    private DishCardMapper() {}
+    private RecipeCardMapper() {}
 
     /**
      * Converts a use-case recipe into display data.
