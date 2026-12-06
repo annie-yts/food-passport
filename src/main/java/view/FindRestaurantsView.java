@@ -5,9 +5,15 @@ import interface_adapter.find_restaurants.FindRestaurantsState;
 import interface_adapter.find_restaurants.FindRestaurantsViewModel;
 import interface_adapter.find_restaurants.FindRestaurantsViewModelListener;
 import java.awt.BorderLayout;
+import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.Insets;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import javax.swing.BorderFactory;
@@ -18,7 +24,9 @@ import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.JSeparator;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
 import javax.swing.event.DocumentEvent;
@@ -26,13 +34,33 @@ import javax.swing.event.DocumentListener;
 
 /** The Find Restaurants Nearby screen. */
 public class FindRestaurantsView extends JPanel implements FindRestaurantsViewModelListener {
+    private static final String MESSAGE_CARD = "message";
+    private static final String LIST_CARD = "list";
+
     private final FindRestaurantsViewModel viewModel;
     private FindRestaurantsController controller;
 
     private final JComboBox<String> countryBox = new JComboBox<>();
     private final Map<String, String> codesByName = new HashMap<>();
     private final Map<String, String> namesByCode = new HashMap<>();
-    private final JTextField addressField = new JTextField(25);
+    private final JTextField addressField =
+            new JTextField(25) {
+                @Override
+                protected void paintComponent(Graphics g) {
+                    super.paintComponent(g);
+                    if (getText().isEmpty()) {
+                        final Graphics2D g2 = (Graphics2D) g.create();
+                        g2.setColor(Color.GRAY);
+                        g2.setFont(getFont());
+                        final Insets in = getInsets();
+                        g2.drawString(
+                                FindRestaurantsViewModel.ADDRESS_HINT,
+                                in.left,
+                                getHeight() / 2 + g2.getFontMetrics().getAscent() / 2 - 2);
+                        g2.dispose();
+                    }
+                }
+            };
     private final JTextField radiusField = new JTextField("2", 4);
     private final JButton searchButton = new JButton(FindRestaurantsViewModel.SEARCH_BUTTON_LABEL);
     private final JButton backButton = new JButton(FindRestaurantsViewModel.BACK_BUTTON_LABEL);
@@ -40,7 +68,11 @@ public class FindRestaurantsView extends JPanel implements FindRestaurantsViewMo
             new JButton(FindRestaurantsViewModel.BACK_TO_DISCOVER_BUTTON_LABEL);
     private final JButton locationButton = new JButton("Use my location");
     private final DefaultListModel<String> listModel = new DefaultListModel<>();
-    private final JLabel errorLabel = new JLabel(" ");
+    private final JList<String> resultsList = new JList<>(listModel);
+    private final CardLayout cards = new CardLayout();
+    private final JPanel resultsPanel = new JPanel(cards);
+    private final JLabel messageLabel = new JLabel("", SwingConstants.CENTER);
+    private final JLabel errorLabel = new JLabel(" ", SwingConstants.CENTER);
     private final JLabel matchedLabel = new JLabel(" ");
 
     /**
@@ -63,32 +95,78 @@ public class FindRestaurantsView extends JPanel implements FindRestaurantsViewMo
         setLayout(new BorderLayout(8, 8));
         setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
 
-        final JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        top.add(new JLabel(FindRestaurantsViewModel.COUNTRY_LABEL + ":"));
+        // title, centered like the Profile page
+        final JLabel title =
+                new JLabel(FindRestaurantsViewModel.TITLE_LABEL, SwingConstants.CENTER);
+        title.setFont(title.getFont().deriveFont(Font.BOLD, 24f));
+
+        // search row, centered, no colons
+        final JPanel top = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 5));
+        top.add(new JLabel(FindRestaurantsViewModel.COUNTRY_LABEL));
         top.add(countryBox);
-        top.add(new JLabel(FindRestaurantsViewModel.ADDRESS_LABEL + ":"));
+        top.add(new JLabel(FindRestaurantsViewModel.ADDRESS_LABEL));
         top.add(addressField);
-        top.add(new JLabel(FindRestaurantsViewModel.RADIUS_LABEL + ":"));
+        top.add(new JLabel(FindRestaurantsViewModel.RADIUS_LABEL));
         top.add(radiusField);
+        top.add(new JLabel(FindRestaurantsViewModel.KM_LABEL));
         top.add(searchButton);
         top.add(locationButton);
 
+        final JPanel header = new JPanel(new BorderLayout());
+        header.add(title, BorderLayout.NORTH);
+        header.add(top, BorderLayout.CENTER);
+
+        // "Results ------" header with the searching-near line under it
+        final JLabel resultsLabel = new JLabel(FindRestaurantsViewModel.RESULTS_LABEL);
+        resultsLabel.setFont(resultsLabel.getFont().deriveFont(Font.BOLD));
+        final JPanel resultsHeader = new JPanel(new BorderLayout(10, 0));
+        resultsHeader.add(resultsLabel, BorderLayout.WEST);
+        resultsHeader.add(new JSeparator(), BorderLayout.CENTER);
+
+        final JPanel resultsTop = new JPanel(new BorderLayout(0, 4));
+        resultsTop.add(resultsHeader, BorderLayout.NORTH);
+        resultsTop.add(matchedLabel, BorderLayout.SOUTH);
+
         final JPanel north = new JPanel(new BorderLayout());
-        north.add(top, BorderLayout.NORTH);
-        north.add(matchedLabel, BorderLayout.SOUTH);
+        north.add(header, BorderLayout.NORTH);
+        north.add(resultsTop, BorderLayout.SOUTH);
         add(north, BorderLayout.NORTH);
 
-        add(new JScrollPane(new JList<>(listModel)), BorderLayout.CENTER);
+        // results area: a message card or the list card, never a blank box
+        messageLabel.setForeground(Color.GRAY);
+        resultsList.setCellRenderer(
+                (list, value, index, selected, focus) -> {
+                    final String[] parts = value.split(" - ", 2);
+                    final StringBuilder html =
+                            new StringBuilder("<html><b>" + escape(parts[0]) + "</b>");
+                    if (parts.length > 1) {
+                        html.append("<br><span style='font-size:90%;color:gray'>")
+                                .append(escape(parts[1]).replace(" - ", " · "))
+                                .append("</span>");
+                    }
+                    html.append("</html>");
+                    final JLabel label = new JLabel(html.toString());
+                    label.setBorder(BorderFactory.createEmptyBorder(6, 8, 6, 8));
+                    label.setOpaque(true);
+                    label.setBackground(
+                            selected ? list.getSelectionBackground() : list.getBackground());
+                    return label;
+                });
+        resultsPanel.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY));
+        resultsPanel.add(messageLabel, MESSAGE_CARD);
+        resultsPanel.add(new JScrollPane(resultsList), LIST_CARD);
+        add(resultsPanel, BorderLayout.CENTER);
 
-        final JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        // centered, shorter buttons
+        final JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 5));
         backToDiscoverButton.setVisible(false); // shown only when opened from Discover
         buttons.add(backToDiscoverButton);
         buttons.add(backButton);
 
         final JPanel bottom = new JPanel(new BorderLayout());
         errorLabel.setForeground(Color.RED);
-        bottom.add(errorLabel, BorderLayout.CENTER);
-        bottom.add(buttons, BorderLayout.EAST);
+        bottom.add(errorLabel, BorderLayout.NORTH);
+        bottom.add(buttons, BorderLayout.CENTER);
         add(bottom, BorderLayout.SOUTH);
 
         countryBox.addActionListener(
@@ -127,6 +205,16 @@ public class FindRestaurantsView extends JPanel implements FindRestaurantsViewMo
         if (first != null) {
             viewModel.selectCountry(codesByName.get(first));
         }
+        stateChanged(); // draws the starting message even if the country didn't change
+    }
+
+    private static String escape(String text) {
+        return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+    }
+
+    private void showMessage(String text) {
+        messageLabel.setText(text);
+        cards.show(resultsPanel, MESSAGE_CARD);
     }
 
     /** Runs the search on a background thread so the window stays responsive. */
@@ -170,6 +258,9 @@ public class FindRestaurantsView extends JPanel implements FindRestaurantsViewMo
                     get();
                 } catch (InterruptedException | ExecutionException ex) {
                     listModel.clear();
+                    showMessage(
+                            FindRestaurantsViewModel.initialMessage(
+                                    namesByCode.get(viewModel.getState().getIsoCode())));
                     errorLabel.setText("Something went wrong. Please try again.");
                 }
             }
@@ -186,7 +277,7 @@ public class FindRestaurantsView extends JPanel implements FindRestaurantsViewMo
             errorLabel.setText(" ");
             matchedLabel.setText(" ");
             listModel.clear();
-            listModel.addElement("Searching...");
+            showMessage("Searching...");
         }
     }
 
@@ -229,13 +320,27 @@ public class FindRestaurantsView extends JPanel implements FindRestaurantsViewMo
         if (!addressField.getText().equals(state.getAddress())) {
             addressField.setText(state.getAddress());
         }
+
+        final List<String> lines = state.getResultLines();
         listModel.clear();
-        state.getResultLines().forEach(listModel::addElement);
+        lines.forEach(listModel::addElement);
+        final boolean searched = !state.getMatchedLocation().isEmpty();
+        if (!lines.isEmpty()) {
+            cards.show(resultsPanel, LIST_CARD);
+        } else if (searched) {
+            showMessage(FindRestaurantsViewModel.EMPTY_MESSAGE);
+        } else {
+            showMessage(
+                    FindRestaurantsViewModel.initialMessage(
+                            namesByCode.get(state.getIsoCode())));
+        }
+
         errorLabel.setText(state.getErrorMessage().isEmpty() ? " " : state.getErrorMessage());
         matchedLabel.setText(
-                state.getMatchedLocation().isEmpty()
-                        ? " "
-                        : "Searching near: " + state.getMatchedLocation());
+                searched
+                        ? "Searching near: " + state.getMatchedLocation()
+                                + "  ·  " + lines.size() + " found"
+                        : " ");
         backToDiscoverButton.setVisible(state.isOpenedFromDiscover());
     }
 

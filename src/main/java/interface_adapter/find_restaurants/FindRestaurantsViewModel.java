@@ -2,6 +2,7 @@ package interface_adapter.find_restaurants;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /** The view model for the Find Restaurants screen. */
 public class FindRestaurantsViewModel {
@@ -9,10 +10,34 @@ public class FindRestaurantsViewModel {
     public static final String TITLE_LABEL = "Find Restaurants Nearby";
     public static final String COUNTRY_LABEL = "Country";
     public static final String ADDRESS_LABEL = "Address";
-    public static final String RADIUS_LABEL = "Radius (km)";
+    public static final String RADIUS_LABEL = "Radius";
+    public static final String KM_LABEL = "km";
+    public static final String ADDRESS_HINT = "e.g. 27 King's College Cir, Toronto";
+    public static final String RESULTS_LABEL = "Results";
     public static final String SEARCH_BUTTON_LABEL = "Search";
-    public static final String BACK_BUTTON_LABEL = "Back to Home";
-    public static final String BACK_TO_DISCOVER_BUTTON_LABEL = "Back to Discover Dishes";
+    public static final String BACK_BUTTON_LABEL = "Home";
+    public static final String BACK_TO_DISCOVER_BUTTON_LABEL = "Back to Dishes";
+    public static final String EMPTY_MESSAGE = "No restaurants found. Try a bigger radius.";
+
+    private static final Map<String, String> DEMONYMS = Map.of(
+            "Mexico", "Mexican", "Italy", "Italian", "Japan", "Japanese",
+            "China", "Chinese", "India", "Indian", "France", "French",
+            "Canada", "Canadian", "Greece", "Greek", "Thailand", "Thai",
+            "Korea", "Korean");
+
+    /**
+     * The message shown before any search.
+     *
+     * @param countryName the selected country's name (may be null)
+     * @return the prompt text
+     */
+    public static String initialMessage(String countryName) {
+        final String demonym = DEMONYMS.get(countryName);
+        final String what = demonym != null ? demonym
+                : countryName!= null ? countryName: "nearby";
+        return "Enter an address and press Search to find " + what
+                + " restaurants near you.";
+    }
 
     private final List<FindRestaurantsViewModelListener> listeners = new ArrayList<>();
     private FindRestaurantsState state = new FindRestaurantsState();
