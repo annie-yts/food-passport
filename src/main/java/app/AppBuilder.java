@@ -104,7 +104,6 @@ import use_case.search_dish.SearchDishInteractor;
 import use_case.signup.SignupInputBoundary;
 import use_case.signup.SignupInteractor;
 import use_case.signup.SignupOutputBoundary;
-import use_case.stamp_dish.CountryListDataAccessInterface;
 import use_case.stamp_dish.StampDishDataAccessInterface;
 import use_case.stamp_dish.StampDishInteractor;
 import view.AccountSettingsView;
@@ -263,7 +262,7 @@ public class AppBuilder {
      * @return this builder, for chaining
      */
     public AppBuilder addStampView() {
-        final CountryListDataAccessInterface countries =
+        final FileCountryListDataAccessObject countries =
                 new FileCountryListDataAccessObject(countryMapping);
         final AddStampView view =
                 createStampView(
@@ -285,7 +284,7 @@ public class AppBuilder {
     static AddStampView createStampView(
             AddStampViewModel model,
             ApiAccessBoundary api,
-            CountryListDataAccessInterface countries,
+            FileCountryListDataAccessObject countries,
             StampDishDataAccessInterface passports) {
         final SearchDishInteractor search =
                 new SearchDishInteractor(api, countries, new SearchDishPresenter(model));
