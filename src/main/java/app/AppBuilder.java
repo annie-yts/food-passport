@@ -1,6 +1,7 @@
 package app;
 
 import data_access.AreaCountryMappingGateway;
+import data_access.CachingGeocodingGateway;
 import data_access.CachingPlacesGateway;
 import data_access.CountryMapping;
 import data_access.FileCountryListDataAccessObject;
@@ -567,7 +568,7 @@ public class AppBuilder {
         final FindRestaurantsInteractor interactor =
                 new FindRestaurantsInteractor(
                         new AreaCountryMappingGateway(countryMapping),
-                        new NominatimGeocodingGateway(),
+                        new CachingGeocodingGateway(new NominatimGeocodingGateway()),
                         new IpLocationGateway(),
                         new CachingPlacesGateway(new OverpassPlacesGateway()),
                         presenter);
