@@ -3,7 +3,7 @@ package use_case.discover_dishes;
 import entities.Dish;
 
 /** Supplies recipes for a dish-name or country search. */
-public interface ApiAccessBoundary {
+public interface DiscoverDishesDataAccessInterface {
     /**
      * Searches for recipes by dish name or country code.
      *

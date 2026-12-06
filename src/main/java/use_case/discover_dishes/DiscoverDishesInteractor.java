@@ -5,7 +5,7 @@ import use_case.DishData;
 
 /** Selects up to six matching dishes for a requested page and reports the search outcome. */
 public class DiscoverDishesInteractor implements DiscoverDishesInputBoundary {
-    private final ApiAccessBoundary mealDbObject;
+    private final DiscoverDishesDataAccessInterface mealDbObject;
     private final DiscoverDishesOutputBoundary discoverDishesPresenter;
 
     /**
@@ -15,7 +15,7 @@ public class DiscoverDishesInteractor implements DiscoverDishesInputBoundary {
      * @param discoverDishesPresenter recipient of search results and errors
      */
     public DiscoverDishesInteractor(
-            ApiAccessBoundary mealDbObject, DiscoverDishesOutputBoundary discoverDishesPresenter) {
+            DiscoverDishesDataAccessInterface mealDbObject, DiscoverDishesOutputBoundary discoverDishesPresenter) {
         this.mealDbObject = mealDbObject;
         this.discoverDishesPresenter = discoverDishesPresenter;
     }
