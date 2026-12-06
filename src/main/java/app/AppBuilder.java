@@ -36,7 +36,7 @@ import interface_adapter.bucket_list.BucketListViewModel;
 import interface_adapter.discover_dishes.DiscoverDishesController;
 import interface_adapter.discover_dishes.DiscoverDishesPresenter;
 import interface_adapter.discover_dishes.DiscoverDishesViewModel;
-import interface_adapter.discover_dishes.OpenDiscoverDishesPresenter;
+import interface_adapter.open_discover_dishes.OpenDiscoverDishesPresenter;
 import interface_adapter.find_restaurants.FindRestaurantsController;
 import interface_adapter.find_restaurants.FindRestaurantsPresenter;
 import interface_adapter.find_restaurants.FindRestaurantsViewModel;
@@ -78,7 +78,7 @@ import use_case.delete_account.DeleteAccountOutputBoundary;
 import use_case.delete_stamp.DeleteStampInputBoundary;
 import use_case.delete_stamp.DeleteStampInteractor;
 import use_case.delete_stamp.DeleteStampOutputBoundary;
-import use_case.discover_dishes.ApiAccessBoundary;
+import use_case.discover_dishes.DiscoverDishesDataAccessInterface;
 import use_case.discover_dishes.DiscoverDishesInputBoundary;
 import use_case.discover_dishes.DiscoverDishesInteractor;
 import use_case.discover_dishes.DiscoverDishesOutputBoundary;
@@ -157,7 +157,7 @@ public class AppBuilder {
     private LoginView loginView;
 
     private final CountryMapping countryMapping = new CountryMapping();
-    private final ApiAccessBoundary mealDbClient = new TheMealDbClient(countryMapping);
+    private final DiscoverDishesDataAccessInterface mealDbClient = new TheMealDbClient(countryMapping);
     private final AddStampViewModel addStampViewModel = new AddStampViewModel();
     private DiscoverDishesViewModel discoverDishesViewModel;
     private DiscoverDishesView discoverDishesView;
@@ -284,7 +284,7 @@ public class AppBuilder {
 
     static AddStampView createStampView(
             AddStampViewModel model,
-            ApiAccessBoundary api,
+            DiscoverDishesDataAccessInterface api,
             CountryListDataAccessInterface countries,
             StampDishDataAccessInterface passports) {
         final SearchDishInteractor search =

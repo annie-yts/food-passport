@@ -15,11 +15,11 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-import use_case.discover_dishes.ApiAccessBoundary;
+import use_case.discover_dishes.DiscoverDishesDataAccessInterface;
 import use_case.discover_dishes.ApiException;
 
 /** Retrieves recipes from TheMealDB and resolves their countries using the bundled mapping. */
-public class TheMealDbClient implements ApiAccessBoundary {
+public class TheMealDbClient implements DiscoverDishesDataAccessInterface {
     private static final URI API_BASE = URI.create("https://www.themealdb.com/api/json/v1/1/");
     private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(15);
 

@@ -7,14 +7,14 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import use_case.discover_dishes.ApiAccessBoundary;
+import use_case.discover_dishes.DiscoverDishesDataAccessInterface;
 import use_case.discover_dishes.ApiException;
 import use_case.stamp_dish.CountryListDataAccessInterface;
 
 class SearchDishInteractorTest {
 
     /** Pretends to be TheMealDB. Returns whatever dishes the test sets, or throws. */
-    static class FakeApi implements ApiAccessBoundary {
+    static class FakeApi implements DiscoverDishesDataAccessInterface {
         Dish[] dishesToReturn = new Dish[0];
         boolean shouldFail = false;
         String lastQuery;

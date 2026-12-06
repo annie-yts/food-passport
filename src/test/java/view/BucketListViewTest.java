@@ -14,7 +14,7 @@ import interface_adapter.discover_dishes.DiscoverDishesController;
 import interface_adapter.discover_dishes.DiscoverDishesPresenter;
 import interface_adapter.discover_dishes.DiscoverDishesViewModel;
 import interface_adapter.discover_dishes.DishCardData;
-import interface_adapter.discover_dishes.OpenDiscoverDishesPresenter;
+import interface_adapter.open_discover_dishes.OpenDiscoverDishesPresenter;
 import interface_adapter.login.LoginViewModel;
 import java.awt.Color;
 import java.awt.Component;

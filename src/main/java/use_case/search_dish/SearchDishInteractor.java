@@ -4,7 +4,7 @@ import entities.Dish;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import use_case.discover_dishes.ApiAccessBoundary;
+import use_case.discover_dishes.DiscoverDishesDataAccessInterface;
 import use_case.discover_dishes.ApiException;
 import use_case.stamp_dish.CountryListDataAccessInterface;
 
@@ -13,7 +13,7 @@ import use_case.stamp_dish.CountryListDataAccessInterface;
  * country isn't in our list so the user can pick one.
  */
 public class SearchDishInteractor implements SearchDishInputBoundary {
-    private final ApiAccessBoundary api;
+    private final DiscoverDishesDataAccessInterface api;
     private final CountryListDataAccessInterface countryList;
     private final SearchDishOutputBoundary presenter;
 
@@ -25,7 +25,7 @@ public class SearchDishInteractor implements SearchDishInputBoundary {
      * @param presenter receives the search results
      */
     public SearchDishInteractor(
-            ApiAccessBoundary api,
+            DiscoverDishesDataAccessInterface api,
             CountryListDataAccessInterface countryList,
             SearchDishOutputBoundary presenter) {
         this.api = api;
