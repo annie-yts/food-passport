@@ -314,80 +314,79 @@ flowchart LR
 
 ## <a name="data-persistence"></a>Data Persistence
 
-Food Passport uses local JSON files for user authentication and passport data storage.
+| Local file | Contents |
+|---|---|
+| `data/users.json` | The permanent ID, username and password for each account on this computer. |
+| `data/passports/{userId}.json` | One user's dish stamps and bucket list, including the date each dish was saved. |
 
-The application supports multiple independent users on a single shared computer. Each user can sign up, log in, and access their own passport, dish stamps, and bucket list (see Use Case 1).
-
-- `data/users.json`: Stores user IDs, usernames, and passwords.
-- `data/passports/{userId}.json`: Stores each user's dish stamps and bucket-list items.
-- Each user's data is associated with a unique user ID.
-- Users can only access their own passport through the application.
+Several people can share one installation. Signing in opens only that user's passport through the app. The filename uses a permanent ID, so changing a username preserves the stamps and saved dishes.
 
 **Limitations**
 
-- User accounts and passport data are stored locally.
-- Passwords are stored in plain text, so users shouldn't reuse a password from another account.
-- Cross-device login and data synchronization are not supported in the MVP.
-- Cloud-based authentication and remote data storage may be considered in future development.
+Passwords are stored in plain text, so use a password you do not use elsewhere. Accounts and passports stay on the local computer. The app has no cross-device login or sync.
 
 ---
 
 ## <a name="running-the-app"></a>Running the App
 
-<!-- To be filled in a later step. -->
+Install a JDK (Java 11 or later) and Maven.
+
+1. Clone the repository with `git clone https://github.com/annie-yts/food-passport.git`.
+2. Open the cloned folder in IntelliJ IDEA as a Maven project. Select your JDK as the project SDK and let Maven download the dependencies in [pom.xml](pom.xml).
+3. Run the `main` method in [app.Main](src/main/java/app/Main.java) with the project root as the working directory.
+4. The app opens on **Log In**. On your first visit, click **Go to Sign Up** to create an account, then log in.
+
+To run the test suite, open a terminal in the project root and run `mvn test`.
 
 ---
 
 ## <a name="code-quality"></a>Code Quality
 
-<!-- To be filled in a later step. -->
+- **Tests.** The project has 244 JUnit tests in [src/test/java](src/test/java/). Interactor tests use in-memory data access objects for accounts and fake services for restaurant searches, so those tests can run without network access.
+- **Checkstyle.** The [team configuration](checkstyle.xml) uses the course's Google Checks with four-space indentation. A scan of production and test sources with Checkstyle 14.1.0 reported five import-order warnings in [PassportTest.java](src/test/java/entities/PassportTest.java).
+- **Javadoc.** Public classes and methods use Javadoc to describe responsibilities, inputs and results. For example, the [dish search input boundary](src/main/java/use_case/discover_dishes/DiscoverDishesInputBoundary.java) documents what a caller supplies to request a page of recipes.
+- **Pull requests.** Work starts from the latest `main` on a feature branch. The author makes small commits, resolves conflicts locally and opens a pull request. At least one teammate reviews it before merge, with feedback and decisions recorded on the PR. [Team Contract](TeamContract.md#git-workflow)
 
 ---
 
 ## <a name="team"></a>Team
 
-### Team Members
-- Arnab Karmokar
-- Brian Chang
-- Annie Shen
-- Siyuan (Andy) Chen
+| Member | GitHub | MVP use case |
+|---|---|---|
+| Arnab Karmokar | [@arnabkk](https://github.com/arnabkk) | UC1: Account and Profile |
+| Brian Chang | [@bchang-7](https://github.com/bchang-7) | UC2: Stamp a Dish |
+| Siyuan (Andy) Chen | [@SiyuanChen0709](https://github.com/SiyuanChen0709) | UC4: Discover Dishes and Manage Bucket List |
+| Annie Shen | [@annie-yts](https://github.com/annie-yts) | UC5: Find Restaurants Nearby |
+| All members | | UC3: World Map (shared) |
 
-### Minimal Viable Product (MVP)
+<details>
+<summary><b>Design decisions</b></summary>
 
-| Team Member | MVP Use Case |
-|-------------|--------------|
-| Arnab Karmokar | Use Case 1: Account and Profile |
-| Brian Chang | Use Case 2: Stamp a Dish |
-| Siyuan (Andy) Chen | Use Case 4: Discover Dishes and Bucket List |
-| Annie Shen | Use Case 5: Find Restaurants Nearby |
-| All members (shared) | Use Case 3: View World Map |
+**Stamps and scope**
 
-*Use Case 3 has no single lead. The whole team builds it together, and each contribution is tracked through its own branch and PR.*
+- A stamp records a dish from one country. A country counts as tried once the user has at least one stamp from it. UC2 creates stamps. UC5 helps users find places to try dishes.
+- The team shares the world map, with contributions tracked through branches and pull requests. Dish stamping, discovery and nearby search share the country mapping table.
+- UC1 groups login, account settings, profile statistics and export because they belong to the same account. Users share a PNG stats card through **Export**, replacing the earlier passport-comparison and export stretch stories.
+- Badges remain a stretch goal.
 
-*Use Case 1 is the largest, since it owns login (adapted from the course's `ca-login` example), account settings, the profile, and stats. The country mapping table is shared, since Use Cases 2, 4 and 5 all depend on it.*
+**Storage and users**
 
-### Design decisions
+- Local JSON files let several users share a computer while keeping separate passports linked to their permanent IDs.
+- Cross-device login and sync are outside the MVP. Cloud authentication and remote storage remain possible future enhancements.
 
-*Stamps and scope*
-- Stamps are **dish stamps**. A country is "tried" if it has at least one dish stamp.
-- Each dish belongs to exactly one country, via the mapping table.
-- Only Use Case 2 creates stamps. Use Case 5 is discovery only.
-- Badges moved to stretch goals to keep the MVP realistic.
-- Login, account settings, the profile, stats and export are all one use case (Use Case 1), since they're all account information.
-- Sharing is the profile's Export option (a stats card saved as a PNG), replacing the earlier "compare passports" and "export" stretch stories.
-
-*Storage and users*
-- Local JSON is used for both user authentication and passport persistence.
-- The application supports multiple users on a single shared computer, each with an independent passport linked by their unique user ID.
-- Cross-device login and data synchronization are outside the scope of the MVP. Cloud-based authentication and a remote database may be considered as future enhancements.
+</details>
 
 ---
 
 ## <a name="acknowledgements"></a>Acknowledgements
 
-Use Case 1's sign up, log in and log out are based on the CSC207 **ca-login** example (https://github.com/annie-yts/ca-login). Each file says at the top whether it was copied or adapted, and what changed.
+Use Case 1's sign up, log in and log out are based on the CSC207 [ca-login example](https://github.com/annie-yts/ca-login). Source file headers identify the original work and describe the adaptations.
+
+<details>
+<summary><b>Files copied or adapted from ca-login</b></summary>
 
 **Copied unchanged**
+
 - `interface_adapter`: `ViewManagerModel`, `ViewManagerModelListener`
 - `interface_adapter.login`: `LoginState`, `LoginViewModel`, `LoginViewModelListener`
 - `interface_adapter.signup`: `SignupController`, `SignupState`, `SignupViewModelListener`
@@ -397,6 +396,7 @@ Use Case 1's sign up, log in and log out are based on the CSC207 **ca-login** ex
 - `view`: `ViewManager`
 
 **Adapted**
+
 - `entities`: `User` (added `userId` and setters), `UserFactory` (generates the `userId`)
 - `app`: `AppBuilder`, `Main` (Home and Profile screens, `data/users.json`, opens on Log In)
 - `data_access`: `FileUserDataAccessObject` (saves JSON instead of CSV, with a `userId`), `InMemoryUserDataAccessObject`
@@ -408,3 +408,7 @@ Use Case 1's sign up, log in and log out are based on the CSC207 **ca-login** ex
 - `use_case.logout`: `LogoutInteractor`
 - `use_case.signup`: `SignupInteractor` (names every empty field), `SignupUserDataAccessInterface`
 - `view`: `LoginView`, `SignupView` (Enter key, popups, button changes, screens clear), `ProfileView` (from `LoggedInView`)
+
+</details>
+
+Map boundaries by [Natural Earth](https://www.naturalearthdata.com/). Flags from Flagpedia and Wikimedia Commons, with individual credits and licences in [flag sources](src/main/resources/flags/SOURCES.txt). Restaurant and address data [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
