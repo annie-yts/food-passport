@@ -33,25 +33,21 @@ Food & lifestyle / personal data tracking
 
 ## <a name="user-stories"></a>User Stories
 
-### User Story 1: Account and profile
-As a user, I want my own account (sign up, log in, log out, and manage my username, password, or account) and a profile page with my stats, so that my passport is private to me, I can see my coverage of the world and of each continent, how I've rated each country, and every dish I've stamped (with the option to delete a stamp), and I can export a summary to share with friends.
+| # | User story | Owner |
+|---|---|---|
+| 1 | **Account and profile.** As a user, I want my own account (sign up, log in, log out, and manage my username, password, or account) and a profile page with my stats, so that my passport is private to me, I can see my coverage of the world and of each continent, how I've rated each country, and every dish I've stamped (with the option to delete a stamp), and I can export a summary to share with friends. | Arnab Karmokar ([@arnabkk](https://github.com/arnabkk)) |
+| 2 | **Stamp a dish.** As a food lover, I want to log a dish I've eaten (country, date, place, rating, notes) so that it's added to my passport. | Brian Chang ([@bchang-7](https://github.com/bchang-7)) |
+| 3 | **World map.** As a food lover, I want to see a world map coloured by how many dishes I've tried from each country, and click a country to see those dishes, so that I can see my food journey at a glance. | Whole team |
+| 4 | **Discover dishes and bucket list.** As a curious eater, I want to browse dishes from a country I haven't tried and add them to a bucket list so that I know what to order next. | Siyuan (Andy) Chen ([@SiyuanChen0709](https://github.com/SiyuanChen0709)) |
+| 5 | **Find it nearby.** As a student, I want to find restaurants near me (by address or from my current location) that serve a country's food so that I can actually go and try a dish on my bucket list. | Annie Shen ([@annie-yts](https://github.com/annie-yts)) |
 
-### User Story 2: Stamp a dish
-As a food lover, I want to log a dish I've eaten (country, date, place, rating, notes) so that it's added to my passport.
+<details>
+<summary><b>Stretch stories</b> (not in the MVP)</summary>
 
-### User Story 3: World map
-As a food lover, I want to see a world map coloured by how many dishes I've tried from each country, and click a country to see those dishes, so that I can see my food journey at a glance.
-
-### User Story 4: Discover dishes and bucket list
-As a curious eater, I want to browse dishes from a country I haven't tried and add them to a bucket list so that I know what to order next.
-
-### User Story 5: Find it nearby
-As a student, I want to find restaurants near me (by address or from my current location) that serve a country's food so that I can actually go and try a dish on my bucket list.
-
-### Stretch User Stories (if time allows)
 - **Badges:** As a user, I want to unlock badges (e.g. "Tried 5 countries in Southeast Asia") so that exploring feels rewarding.
 - **Recommend my next country:** As a user, I want the app to suggest a country I haven't tried, based on what I rated highly, so that I'm likely to enjoy it.
 
+</details>
 ---
 
 ## <a name="use-cases"></a>Use Cases
