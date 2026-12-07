@@ -17,7 +17,7 @@ Specification
 
 Food Passport is a desktop app for people who want to explore the world through food. Each time a user eats a dish, whether at a restaurant, at a friend's place, or while travelling, they log it as a dish stamp: the dish, the country it comes from, where and when they had it, a rating, and notes.
 
-Countries are never stamped directly. A country counts as "tried" when the user has at least one dish stamp from it. A world map colours every country by how many dish stamps it has, and clicking a country shows those dishes. Users can discover dishes from countries they haven't tried yet and save them to a bucket list. From Discover, users can choose Find restaurants nearby to look for places serving that country’s cuisine. Each user has their own account, and a profile page shows their world and continent coverage, a ranking of the countries they've tried by rating, and a log of every stamp (which they can open and delete), with an option to export a stats card to share.
+Countries are never stamped directly. A country counts as "tried" when the user has at least one dish stamp from it. A world map colours every country by how many dish stamps it has, and clicking a country shows those dishes. Users can discover dishes from countries they haven't tried yet and save them to a bucket list. From Discover, users can choose Find Restaurants Nearby to look for places serving that country’s cuisine. Each user has their own account, and a profile page shows their world and continent coverage, a ranking of the countries they've tried by rating, and a log of every stamp (which they can open and delete), with an option to export a stats card to share.
 
 Our two food data sources classify food differently. TheMealDB labels each dish with an area (e.g. Japanese, Mexican). OpenStreetMap labels each restaurant with free-form cuisine tags (e.g. sushi, italian;pizza, ice_cream). Neither source knows about the other, so we use our own country mapping table to translate both into one shared list of countries. Tags we can't map confidently to a country (e.g. ice_cream, burger) are excluded.
 
@@ -54,12 +54,12 @@ Main flow: sign up and log in
 
 On launch, the user sees the Log In screen, with a Go to Sign Up button.
 To sign up, the user enters a username, a password, and the password again (Confirm Password). The system checks that every field is filled in, the passwords match, and the username is free, then creates a User with a new user ID. Their passport starts empty and is saved the first time they stamp a dish.
-To log in, the user enters their username and password (pressing Return also logs in). The system checks the password and opens their passport.
-The user clicks Log Out at any time to return to the Log In screen.
+To log in, the user enters their username and password (pressing Return also logs in). The system checks the password and opens the Home screen, which shows who is logged in and has buttons for Add Stamp, World Map, Discover, Profile and Log Out.
+The user clicks Log Out on the Home screen to return to the Log In screen.
 
 Main flow: profile and stats
 
-The user opens their Profile.
+From the Home screen, the user opens their Profile.
 The system shows their username and calculates: countries tried / total, % per continent, dish stamps per month, and Your ratings: every tried country ranked by average rating, with how many stamps each has.
 The system shows Your stamps: each tried country, expandable to its stamps (e.g. "Biryani · Nov 3"). Selecting a stamp shows its details (date, place, restaurant, rating, notes) next to the tree.
 To delete a stamp, the user selects it and clicks Delete stamp, then confirms in a popup. The system removes the stamp from the passport and refreshes the profile. If it was the country's only stamp, the country no longer counts as tried.
@@ -89,9 +89,9 @@ Main flow
 
 User opens "Add Stamp" and types a dish name.
 System searches TheMealDB and suggests matching dishes, each with its country (from the dish's area, via the mapping table).
-User picks a suggestion, then enters date, place type (home / restaurant / travel / other), rating (1–5), and notes.
+User picks a suggestion, then enters date, place type (home / restaurant / travel / other), rating (1–5), and notes. When the place is Restaurant, a Restaurant Name field appears.
 System saves a dish stamp and updates the passport.
-If this is the user's first dish from that country, the system shows "New country: 🇪🇹 Ethiopia!".
+If this is the user's first dish from that country, the system shows "New country: Ethiopia!".
 
 Alternative flows
 
@@ -109,8 +109,8 @@ Main flow
 User opens the Map view.
 System draws world country borders and shades each country by number of dish stamps (0, 1, 2–4, 5+).
 User clicks a country.
-System shows a side panel with the flag, name, region, number of dishes tried, average rating, first-tried date, and the list of dish stamps.
-Click Discover Dishes next to Back to Home to open Discover Dishes usecase with the input country setting as what user selects in the WorldMap.
+System shows a side panel with the flag, name, region, number of dishes tried, average rating, first-tried date, last-tried date, and the list of dish stamps.
+Click Discover Dishes next to Back to Home to open the Discover Dishes use case with the input country setting as what user selects in the WorldMap.
 
 Alternative flows
 
@@ -123,10 +123,10 @@ Main flow
 From Home, open Discover, or choose Discover Dishes on the world map. Select a country or enter a dish name, then click Search.
 Discover shows up to six matching dishes per page. Each card displays the dish name, country and photo when available.
 Choose Recipe to read the instructions, or click the star to save the dish.
-Open View my bucket list to see saved dishes and the date each was added. Each saved card offers the recipe and a star to remove it.
+Open View My Bucket List to see saved dishes and the date each was added. Each saved card offers the recipe and a star to remove it.
 To record a dish you have eaten, return to Home and open Add Stamp.
 
-From the Discover screen, choose Find restaurants nearby to open Use Case 5.
+From the Discover screen, choose Find Restaurants Nearby to open Use Case 5.
 
 Alternative flows
 
@@ -136,7 +136,7 @@ Use Case 5: Find Restaurants Nearby
 
 Main flow
 
-Open Find restaurants nearby from Discover. A country search carries over the selected country. A dish-name search carries over the country of the first dish shown, if available. Confirm or change the country, then either:
+Open Find Restaurants Nearby from Discover. A country search carries over the selected country. A dish-name search carries over the country of the first dish shown, if available. Confirm or change the country, then either:
 enter an address/neighbourhood/building name and a radius in km and click Search, or
 enter a radius and click Use my location to search near the user's approximate current location.
 System finds the search centre. For a typed address, it geocodes the address (Nominatim).
@@ -148,9 +148,10 @@ Note Searches wait up to 60 seconds for Overpass. Results are cached in memory f
 Alternative flows
 
 Address left empty (typed search) → "Address cannot be empty." This does not apply to Use my location.
+Radius is not a number → "Radius must be a number."
 Radius is not a positive number → "Radius must be greater than 0."
 Radius over 50 km → "Radius cannot be more than 50 km."
-Address not found:
+Address not found (typed search) → "Address not found."
 Current location can't be determined (Use my location) → "Couldn't determine your location. Try typing an address instead."
 No matching results in range (radius under 50 km) → "No matching restaurants found. Try increasing the radius."
 No matching restaurants at the 50 km maximum → "No matching restaurants found within 50 km. Try a different address or country."
@@ -165,13 +166,13 @@ Minimal Viable Product (MVP)
 Team Member	MVP Use Case
 Arnab Karmokar	Use Case 1: Account and Profile
 Brian Chang	Use Case 2: Stamp a Dish
-Siyuan(Andy) Chen	Use Case 4: Discover Dishes and Bucket List
+Siyuan (Andy) Chen	Use Case 4: Discover Dishes and Bucket List
 Annie Shen	Use Case 5: Find Restaurants Nearby
 All members (shared)	Use Case 3: View World Map
 
 Use Case 3 has no single lead. The whole team builds it together, and each contribution is tracked through its own branch and PR.
 
-Use Case 1 is the largest, since it owns login (adapted from the course's ca-user-login example), account settings, the profile, and stats. The country mapping table is shared, since Use Cases 2, 4 and 5 all depend on it.
+Use Case 1 is the largest, since it owns login (adapted from the course's ca-login example), account settings, the profile, and stats. The country mapping table is shared, since Use Cases 2, 4 and 5 all depend on it.
 
 Local Storage and Authentication (MVP)
 
@@ -192,9 +193,11 @@ Cross-device login and data synchronization are not supported in the MVP.
 Cloud-based authentication and remote data storage may be considered in future development.
 Country Mapping Table
 
-UC4 loads src/main/resources/country_mapping.json at startup, so the country picker works offline. It displays country names and passes ISO 3166-1 alpha-3 codes to dish search. For a country search, the adapter sends the country name to filter.php?a= (for example, Italy for ITA), looks up each matching recipe by ID, and keeps recipes mapped to the requested country. Update the bundled file when TheMealDB adds countries. TheMealDB area list
+The app loads src/main/resources/country_mapping.json once at startup, so the country lists work offline. Use Cases 1, 2, 4 and 5 share it: Use Case 1 reads each country's region for continent coverage (profile and export), Use Case 2 uses it for the country list and to turn a dish's area into a country, Use Case 4 uses it for the country picker and dish search, and Use Case 5 uses it for the country dropdown and the cuisine tags. Use Case 3 (the world map) does not use it.
 
-The OSM column below shows the intended tag mappings for nearby restaurant search.
+In Use Case 4, the picker displays country names and passes ISO 3166-1 alpha-3 codes to dish search. For a country search, the adapter sends the country name to filter.php?a= (for example, Italy for ITA), looks up each matching recipe by ID, and keeps recipes mapped to the requested country. Update the bundled file when TheMealDB adds countries. TheMealDB area list
+
+Nearby restaurant search (Use Case 5) builds the OSM cuisine tags for a country like this. The main tag is the country's TheMealDB area from country_mapping.json, lowercased, with spaces replaced by underscores (Japanese becomes japanese). A few areas also get extra hard-coded tags: japanese adds sushi and ramen, italian adds pizza and pasta, chinese adds dim_sum, and mexican adds tacos. A country whose area is blank or unknown gets no tags, so nearby search isn't available for it. The table below shows some examples.
 
 Country	TheMealDB area	OSM cuisine tags
 JPN (Japan)	Japanese	japanese, sushi, ramen
@@ -274,9 +277,9 @@ view: ViewManager
 Adapted
 
 entities: User (added userId and setters), UserFactory (generates the userId)
-app: AppBuilder, Main (Profile screen, data/users.json, opens on Log In)
+app: AppBuilder, Main (Home and Profile screens, data/users.json, opens on Log In)
 data_access: FileUserDataAccessObject (saves JSON instead of CSV, with a userId), InMemoryUserDataAccessObject
-interface_adapter.login: LoginController, LoginPresenter (go to Profile; Go to Sign Up)
+interface_adapter.login: LoginController, LoginPresenter (go to Home; Go to Sign Up)
 interface_adapter.logout: LogoutController, LogoutPresenter (completed the lab's TODOs; clears the login screen)
 interface_adapter.profile: ProfileState, ProfileViewModel, ProfileViewModelListener (from LoggedIn…)
 interface_adapter.signup: SignupPresenter (clears the screen after sign up), SignupViewModel (labels, removed Cancel)
