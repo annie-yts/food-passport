@@ -19,7 +19,7 @@ Food Passport is a desktop app for people who want to explore the world through 
 Countries are never stamped directly. A country counts as "tried" when the user has at least one dish stamp from it.
 
 The app has four main features:
-- **World map:** every country is coloured by how many dish stamps it has, and clicking a country shows those dishes.
+- **World map:** the colour of each country shown on the map reflects its dish stamp count. Click a country to see its stamps.
 - **Discover and bucket list:** the user can browse dishes by country or dish name and save the ones they want to try to a bucket list.
 - **Find restaurants nearby:** the user can look for restaurants near an address or near their current location that serve a country's cuisine.
 - **Profile:** it shows world and continent coverage, a ranking of the countries tried by rating, and a log of every stamp, with an exportable stats card to share.
@@ -60,7 +60,7 @@ After the user logs in, the Home screen offers **Add Stamp**, **World Map**, **D
 
 **Sign up and log in**
 
-1. The app opens on **Log In**. A new user selects **Go to Sign Up**, enters a username and password, and repeats the password in **Confirm Password**. The system creates an account with a permanent user ID and an empty passport.
+1. The app opens on **Log In**. A new user selects **Go to Sign Up**, enters a username and password, and repeats the password in **Confirm Password**. The new account has a permanent user ID and starts with no dish stamps.
 2. The user logs in with their username and password by clicking **Log In** or pressing Return. The Home screen shows who is logged in.
 3. The user can select **Log Out** from Home to return to **Log In**.
 
@@ -99,7 +99,7 @@ This is the only use case that creates stamps.
 
 1. The user opens **Add Stamp**. The summary at the top shows their totals, for example, “Passport: 3 stamps · 2 countries”.
 2. Under **Find your dish**, the search box reads “Search for your dish, e.g. poutine”. Suggestions appear after the user pauses typing at least two characters. The user can also press Enter or select **Search**.
-3. The user selects a suggestion to use its dish name and country. If the suggestion says “pick a country”, the user chooses the country from the list.
+3. The user selects a suggestion. The stamp uses the dish name and country from that result.
 
 **Enter a dish manually**
 
@@ -285,7 +285,7 @@ flowchart LR
     Interactor --> Entities
 ```
 
-- Each use case defines the interfaces it needs. For example, `FilePassportDataAccessObject` implements eight use-case interfaces backed by the same per-user passport file.
+- Each use case defines the interfaces it needs. `TheMealDbClient` implements `SearchDishApiAccessInterface` for UC2 and `DiscoverDishesDataAccessInterface` for UC4. For passport storage, `FilePassportDataAccessObject` implements eight use-case interfaces backed by the same per-user passport file.
 - Interactors work with entities and use-case data. Swing widgets belong to the views, and the outer data adapters handle HTTP requests and JSON parsing.
 - Running `cave verify` with [CAVE 1.1.0](https://www.npmjs.com/package/clean-architecture-visualizer) marked all 17 modules as passing, including `find_restaurants`.
 
