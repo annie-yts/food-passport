@@ -1,6 +1,5 @@
 package data_access;
 
-import entities.Restaurant;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URLEncoder;
@@ -19,10 +18,11 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import use_case.find_restaurants.Coordinates;
 import use_case.find_restaurants.GatewayException;
-import use_case.find_restaurants.PlacesGateway;
+import use_case.find_restaurants.NearbyRestaurant;
+import use_case.find_restaurants.PlacesDataAccessInterface;
 
 /** Finds restaurants near a point using OpenStreetMap's Overpass service. */
-public class OverpassPlacesGateway implements PlacesGateway {
+public class OverpassPlacesGateway implements PlacesDataAccessInterface {
     private static final List<String> URLS = List.of(
             "https://overpass-api.de/api/interpreter",
             "https://overpass.kumi.systems/api/interpreter");
@@ -33,7 +33,7 @@ public class OverpassPlacesGateway implements PlacesGateway {
             .build();
 
     @Override
-    public List<Restaurant> findNearby(Coordinates center, double radiusKm, Set<String> cuisineTags)
+    public List<NearbyRestaurant> findNearby(Coordinates center, double radiusKm, Set<String> cuisineTags)
             throws GatewayException {
         final String query = buildQuery(center, radiusKm, cuisineTags);
         GatewayException lastBusy = null;
@@ -50,7 +50,7 @@ public class OverpassPlacesGateway implements PlacesGateway {
         throw lastBusy;
     }
 
-    private List<Restaurant> search(String url, String query, Set<String> cuisineTags)
+    private List<NearbyRestaurant> search(String url, String query, Set<String> cuisineTags)
             throws GatewayException {
         try {
             final HttpRequest request =
@@ -103,7 +103,7 @@ public class OverpassPlacesGateway implements PlacesGateway {
                 center.longitude());
     }
 
-    private List<Restaurant> parse(String body, Set<String> cuisineTags) throws GatewayException {
+    private List<NearbyRestaurant> parse(String body, Set<String> cuisineTags) throws GatewayException {
         final JSONObject json = new JSONObject(body);
 
         // Overpass can answer 200 OK with no elements and a "remark" explaining a runtime error
@@ -118,7 +118,7 @@ public class OverpassPlacesGateway implements PlacesGateway {
             wantedCuisines.add(tag.trim().toLowerCase());
         }
         final JSONArray elements = json.getJSONArray("elements");
-        final List<Restaurant> restaurants = new ArrayList<>();
+        final List<NearbyRestaurant> restaurants = new ArrayList<>();
         for (int i = 0; i < elements.length(); i++) {
             final JSONObject element = elements.getJSONObject(i);
             final JSONObject tags = element.optJSONObject("tags");
@@ -139,7 +139,7 @@ public class OverpassPlacesGateway implements PlacesGateway {
                             ? element.getDouble("lon")
                             : element.getJSONObject("center").getDouble("lon");
             restaurants.add(
-                    new Restaurant(tags.getString("name"), lat, lon, cuisines, buildAddress(tags)));
+                    new NearbyRestaurant(tags.getString("name"), lat, lon, cuisines, buildAddress(tags)));
         }
         return restaurants;
     }

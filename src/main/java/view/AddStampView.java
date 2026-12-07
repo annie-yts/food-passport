@@ -1,6 +1,5 @@
 package view;
 
-import entities.PlaceType;
 import interface_adapter.add_stamp.AddStampState;
 import interface_adapter.add_stamp.AddStampViewModel;
 import interface_adapter.add_stamp.AddStampViewModelListener;
@@ -79,7 +78,8 @@ public class AddStampView extends JPanel implements AddStampViewModelListener {
     private final List<String> countryCodes = new ArrayList<>();
 
     private final JTextField dateField = new JTextField(10);
-    private final JComboBox<PlaceType> placeBox = new JComboBox<>(PlaceType.values());
+    private final JComboBox<String> placeBox =
+            new JComboBox<>(new String[] {"HOME", "RESTAURANT", "TRAVEL", "OTHER"});
     private final JLabel restaurantLabel = new JLabel(AddStampViewModel.RESTAURANT_LABEL);
     private final JTextField restaurantField =
             new HintTextField(AddStampViewModel.RESTAURANT_HINT, 20);
@@ -412,7 +412,7 @@ public class AddStampView extends JPanel implements AddStampViewModelListener {
         }
 
         String restaurantName;
-        if (placeBox.getSelectedItem() == PlaceType.RESTAURANT) {
+        if ("RESTAURANT".equals(placeBox.getSelectedItem())) {
             restaurantName = restaurantField.getText();
         } else {
             restaurantName = "";
@@ -426,7 +426,7 @@ public class AddStampView extends JPanel implements AddStampViewModelListener {
                 category,
                 thumbnailUrl,
                 dateField.getText(),
-                ((PlaceType) placeBox.getSelectedItem()).name(),
+                (String) placeBox.getSelectedItem(),
                 ratingStars.getValue(),
                 notesArea.getText(),
                 restaurantName);
@@ -504,7 +504,7 @@ public class AddStampView extends JPanel implements AddStampViewModelListener {
         dishNameField.setEnabled(manual);
         countryBox.setEnabled(manual || (selected != null && selected.getCountryCode() == null));
 
-        boolean restaurant = placeBox.getSelectedItem() == PlaceType.RESTAURANT;
+        boolean restaurant = "RESTAURANT".equals(placeBox.getSelectedItem());
         restaurantLabel.setVisible(restaurant);
         restaurantField.setVisible(restaurant);
         revalidate();
@@ -539,7 +539,7 @@ public class AddStampView extends JPanel implements AddStampViewModelListener {
         viewModel.getState().setManualMode(false);
         dishNameField.setText("");
         dateField.setText(LocalDate.now().toString());
-        placeBox.setSelectedItem(PlaceType.HOME);
+        placeBox.setSelectedItem("HOME");
         ratingStars.setValue(5);
         notesArea.setText("");
         restaurantField.setText("");
@@ -622,14 +622,14 @@ public class AddStampView extends JPanel implements AddStampViewModelListener {
         }
     }
 
-    /** Shows places as "Home", "Restaurant", ... instead of the enum's HOME, RESTAURANT, ... */
+    /** Shows places as "Home", "Restaurant", ... instead of HOME, RESTAURANT, ... */
     private static class PlaceRenderer extends DefaultListCellRenderer {
         @Override
         public Component getListCellRendererComponent(
                 JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
             super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
-            if (value instanceof PlaceType) {
-                String name = ((PlaceType) value).name();
+            if (value instanceof String) {
+                String name = (String) value;
                 setText(name.charAt(0) + name.substring(1).toLowerCase());
             }
             return this;

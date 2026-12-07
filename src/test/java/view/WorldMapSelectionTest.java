@@ -12,6 +12,7 @@ import entities.DishStamp;
 import entities.Passport;
 import entities.PlaceType;
 import interface_adapter.ViewManagerModel;
+import interface_adapter.world_map.CountryMapShape;
 import interface_adapter.world_map.OpenWorldMapPresenter;
 import interface_adapter.world_map.WorldMapViewModel;
 import java.awt.BorderLayout;
@@ -62,7 +63,7 @@ class WorldMapSelectionTest {
 
                     WorldMapSideBarPanel sidebar = new WorldMapSideBarPanel();
                     sidebar.showCountry(
-                            new CountryGraph("France", "FRA", new double[0][][][]),
+                            new CountryMapShape("France", "FRA", "", "", new double[0][][][]),
                             model.summaryFor("FRA"));
                     JScrollPane scroll =
                             (JScrollPane)
@@ -114,7 +115,8 @@ class WorldMapSelectionTest {
 
     @Test
     void realCountryAndOceanClicksShowOnlyTheCurrentSelectionsStamps() throws Exception {
-        CountryGraph[] shapes = new WorldmapAccessObject().getCountryGraph("/worldmap.geojson");
+        CountryMapShape[] shapes =
+                mapShapes(new WorldmapAccessObject().getCountryGraph("/worldmap.geojson"));
         SwingUtilities.invokeAndWait(
                 () -> {
                     WorldMapViewModel model = new WorldMapViewModel();
@@ -202,6 +204,19 @@ class WorldMapSelectionTest {
                     assertTrue(text(sidebar).contains("Not tried yet"));
                     assertFalse(text(sidebar).contains("Dinner"));
                 });
+    }
+
+    private static CountryMapShape[] mapShapes(CountryGraph[] countries) {
+        return Arrays.stream(countries)
+                .map(
+                        country ->
+                                new CountryMapShape(
+                                        country.getName(),
+                                        country.getIsoCode(),
+                                        country.getFlagCode(),
+                                        country.getRegion(),
+                                        country.getCoordinates()))
+                .toArray(CountryMapShape[]::new);
     }
 
     private static void assertSummaryVisible(JPanel sidebar) {

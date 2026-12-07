@@ -3,12 +3,12 @@ package view;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import entities.CountryGraph;
 import entities.Dish;
 import entities.DishStamp;
 import entities.Passport;
 import entities.PlaceType;
 import interface_adapter.ViewManagerModel;
+import interface_adapter.world_map.CountryMapShape;
 import interface_adapter.world_map.OpenWorldMapPresenter;
 import interface_adapter.world_map.WorldMapViewModel;
 import java.awt.BorderLayout;
@@ -31,7 +31,7 @@ class WorldMapColorTest {
     void discoverButtonIsImmediatelyRightOfBackToHome() throws Exception {
         SwingUtilities.invokeAndWait(
                 () -> {
-                    WorldMapView view = new WorldMapView(new CountryGraph[0], () -> {});
+                    WorldMapView view = new WorldMapView(new CountryMapShape[0], () -> {});
                     view.addDiscoverDishesButton(() -> {});
                     JPanel footer =
                             (JPanel)
@@ -52,7 +52,7 @@ class WorldMapColorTest {
     void resizingKeepsTheMapAtTheUpperLeftAndTheLegendImmediatelyBelow() throws Exception {
         SwingUtilities.invokeAndWait(
                 () -> {
-                    WorldMapPanel map = new WorldMapPanel(new CountryGraph[0]);
+                    WorldMapPanel map = new WorldMapPanel(new CountryMapShape[0]);
                     WorldMapArea area = new WorldMapArea(map);
                     java.awt.Component legend = area.getComponent(1);
                     for (int width : new int[] {600, 1200}) {
@@ -74,11 +74,11 @@ class WorldMapColorTest {
         SwingUtilities.invokeAndWait(
                 () -> {
                     double[][] ring = {{-20, -20}, {20, -20}, {20, 20}, {-20, 20}};
-                    CountryGraph country =
-                            new CountryGraph("Italy", "ITA", new double[][][][] {{ring}});
+                    CountryMapShape country =
+                            new CountryMapShape("Italy", "ITA", "", "", new double[][][][] {{ring}});
                     WorldMapViewModel model = new WorldMapViewModel();
                     WorldMapView view =
-                            new WorldMapView(new CountryGraph[] {country}, model, () -> {});
+                            new WorldMapView(new CountryMapShape[] {country}, model, () -> {});
                     JPanel area =
                             (JPanel)
                                     ((BorderLayout) view.getLayout())

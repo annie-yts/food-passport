@@ -4,10 +4,10 @@ import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import use_case.find_restaurants.CountryMappingGateway;
+import use_case.find_restaurants.CountryMappingDataAccessInterface;
 
 /** Turns a country's TheMealDB area label into OpenStreetMap cuisine tags. */
-public class AreaCountryMappingGateway implements CountryMappingGateway {
+public class AreaCountryMappingGateway implements CountryMappingDataAccessInterface {
     private static final Map<String, Set<String>> EXTRA_TAGS =
             Map.of(
                     "japanese", Set.of("sushi", "ramen"),

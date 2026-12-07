@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import entities.Restaurant;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -28,12 +27,12 @@ public class FindRestaurantsInteractorTest {
         }
     }
 
-    private static final CountryMappingGateway JAPAN = iso -> Set.of("japanese");
-    private static final GeocodingGateway FOUND =
+    private static final CountryMappingDataAccessInterface JAPAN = iso -> Set.of("japanese");
+    private static final GeocodingDataAccessInterface FOUND =
             address -> Optional.of(new Coordinates(43.65, -79.38));
 
-    private static Restaurant restaurant(String name, double lat, double lon) {
-        return new Restaurant(name, lat, lon, List.of("japanese"), "1 Test St");
+    private static NearbyRestaurant restaurant(String name, double lat, double lon) {
+        return new NearbyRestaurant(name, lat, lon, List.of("japanese"), "1 Test St");
     }
 
     @Test
@@ -75,7 +74,7 @@ public class FindRestaurantsInteractorTest {
     @Test
     void gatewayExceptionFails() {
         final RecordingPresenter presenter = new RecordingPresenter();
-        final PlacesGateway broken =
+        final PlacesDataAccessInterface broken =
                 (c, r, t) -> {
                     throw new GatewayException("boom", null);
                 };
@@ -95,7 +94,7 @@ public class FindRestaurantsInteractorTest {
     @Test
     void successSortsByDistance() {
         final RecordingPresenter presenter = new RecordingPresenter();
-        final PlacesGateway places =
+        final PlacesDataAccessInterface places =
                 (c, r, t) ->
                         List.of(
                                 restaurant("Far", 43.70, -79.38),
@@ -132,13 +131,13 @@ public class FindRestaurantsInteractorTest {
                 presenter.error);
     }
 
-    private static final LocationGateway HERE =
+    private static final LocationDataAccessInterface HERE =
             () -> Optional.of(new Coordinates(43.65, -79.38, "Toronto (approximate)"));
 
     @Test
     void currentLocationSkipsAddressAndSucceeds() {
         final RecordingPresenter presenter = new RecordingPresenter();
-        final PlacesGateway places = (c, r, t) -> List.of(restaurant("Near", 43.651, -79.38));
+        final PlacesDataAccessInterface places = (c, r, t) -> List.of(restaurant("Near", 43.651, -79.38));
         new FindRestaurantsInteractor(JAPAN, address -> Optional.empty(), HERE, places, presenter)
                 .execute(FindRestaurantsInputData.forCurrentLocation("JP", 5));
 
@@ -167,9 +166,9 @@ public class FindRestaurantsInteractorTest {
     }
 
     @Test
-    void currentLocationGatewayExceptionFails() {
+    void currentLocationDataAccessInterfaceExceptionFails() {
         final RecordingPresenter presenter = new RecordingPresenter();
-        final LocationGateway broken =
+        final LocationDataAccessInterface broken =
                 () -> {
                     throw new GatewayException(GatewayException.Reason.TIMEOUT, "slow", null);
                 };

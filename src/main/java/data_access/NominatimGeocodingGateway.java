@@ -12,10 +12,10 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import use_case.find_restaurants.Coordinates;
 import use_case.find_restaurants.GatewayException;
-import use_case.find_restaurants.GeocodingGateway;
+import use_case.find_restaurants.GeocodingDataAccessInterface;
 
 /** Looks up coordinates for an address using OpenStreetMap's Nominatim service. */
-public class NominatimGeocodingGateway implements GeocodingGateway {
+public class NominatimGeocodingGateway implements GeocodingDataAccessInterface {
     private static final String URL = "https://nominatim.openstreetmap.org/search";
     private static final String USER_AGENT = "FoodPassport-CSC207/1.0";
 

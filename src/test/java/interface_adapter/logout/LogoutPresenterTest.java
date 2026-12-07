@@ -34,7 +34,7 @@ class LogoutPresenterTest {
                         profileViewModel,
                         accountSettingsViewModel,
                         loginViewModel,
-                        new FindRestaurantsViewModel())
+                        () -> {})
                 .prepareSuccessView(new LogoutOutputData("arnab", false));
 
         assertEquals(LoginViewModel.VIEW_NAME, viewManagerModel.getCurrentViewName());
@@ -56,7 +56,7 @@ class LogoutPresenterTest {
                         new ProfileViewModel(),
                         new AccountSettingsViewModel(),
                         new LoginViewModel(),
-                        findRestaurantsViewModel)
+                        findRestaurantsViewModel::reset)
                 .prepareSuccessView(new LogoutOutputData("arnab", false));
 
         assertEquals("", findRestaurantsViewModel.getState().getAddress());
