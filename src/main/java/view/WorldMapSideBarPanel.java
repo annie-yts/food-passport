@@ -1,6 +1,6 @@
 package view;
 
-import entities.CountryGraph;
+import interface_adapter.world_map.CountryMapShape;
 import interface_adapter.world_map.CountrySummary;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -119,7 +119,7 @@ public class WorldMapSideBarPanel extends JPanel {
         details.setText("Select a country on the map.");
     }
 
-    void showCountry(CountryGraph country, CountrySummary summary) {
+    void showCountry(CountryMapShape country, CountrySummary summary) {
         name.setText(country.getName());
         ImageIcon icon = flagFor(country);
         flag.setIcon(icon);
@@ -188,7 +188,7 @@ public class WorldMapSideBarPanel extends JPanel {
         }
     }
 
-    private static ImageIcon flagFor(CountryGraph country) {
+    private static ImageIcon flagFor(CountryMapShape country) {
         String flagCode = country.getFlagCode();
         if (!flagCode.matches("[A-Z]{2,3}")) {
             return null;

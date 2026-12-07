@@ -1,6 +1,5 @@
 package use_case.find_restaurants;
 
-import entities.Restaurant;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -10,11 +9,11 @@ import java.util.stream.Collectors;
 
 /** Interactor for the Find Restaurants use case. */
 public class FindRestaurantsInteractor implements FindRestaurantsInputBoundary {
-    private final CountryMappingGateway mapping;
-    private final GeocodingGateway geocoder;
-    private final PlacesGateway places;
+    private final CountryMappingDataAccessInterface mapping;
+    private final GeocodingDataAccessInterface geocoder;
+    private final PlacesDataAccessInterface places;
     private final FindRestaurantsOutputBoundary presenter;
-    private final LocationGateway locator; // null if the feature isn't wired
+    private final LocationDataAccessInterface locator; // null if the feature isn't wired
     private static final double MAX_RADIUS_KM = 50;
 
     /**
@@ -26,9 +25,9 @@ public class FindRestaurantsInteractor implements FindRestaurantsInputBoundary {
      * @param presenter shows the results
      */
     public FindRestaurantsInteractor(
-            CountryMappingGateway mapping,
-            GeocodingGateway geocoder,
-            PlacesGateway places,
+            CountryMappingDataAccessInterface mapping,
+            GeocodingDataAccessInterface geocoder,
+            PlacesDataAccessInterface places,
             FindRestaurantsOutputBoundary presenter) {
         this(mapping, geocoder, null, places, presenter);
     }
@@ -43,10 +42,10 @@ public class FindRestaurantsInteractor implements FindRestaurantsInputBoundary {
      * @param presenter shows the results
      */
     public FindRestaurantsInteractor(
-            CountryMappingGateway mapping,
-            GeocodingGateway geocoder,
-            LocationGateway locator,
-            PlacesGateway places,
+            CountryMappingDataAccessInterface mapping,
+            GeocodingDataAccessInterface geocoder,
+            LocationDataAccessInterface locator,
+            PlacesDataAccessInterface places,
             FindRestaurantsOutputBoundary presenter) {
         this.mapping = mapping;
         this.geocoder = geocoder;
@@ -94,14 +93,17 @@ public class FindRestaurantsInteractor implements FindRestaurantsInputBoundary {
                 return;
             }
 
-            List<Restaurant> found = places.findNearby(center.get(), in.radiusKm(), countryTags);
+            List<NearbyRestaurant> found =
+                    places.findNearby(center.get(), in.radiusKm(), countryTags);
             List<FindRestaurantsOutputData.RestaurantResult> results = new ArrayList<>();
-            for (Restaurant r : found) {
+            for (NearbyRestaurant r : found) {
                 List<String> matching =
                         r.getCuisineTags().stream()
                                 .filter(countryTags::contains)
                                 .collect(Collectors.toList());
-                double dist = r.distanceTo(center.get().latitude(), center.get().longitude());
+                double dist = distanceKm(
+                        r.getLatitude(), r.getLongitude(),
+                        center.get().latitude(), center.get().longitude());
                 results.add(
                         new FindRestaurantsOutputData.RestaurantResult(
                                 r.getName(), r.getAddress(), matching, dist));
@@ -142,5 +144,14 @@ public class FindRestaurantsInteractor implements FindRestaurantsInputBoundary {
                     + " km. Try a different address or country.";
         }
         return "No matching restaurants found. Try increasing the radius.";
+    }
+
+    private double distanceKm(double lat1, double lon1, double lat2, double lon2) {
+        double deltaLat = Math.toRadians(lat2 - lat1);
+        double deltaLon = Math.toRadians(lon2 - lon1);
+        double a = Math.sin(deltaLat / 2) * Math.sin(deltaLat / 2)
+                + Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2))
+                * Math.sin(deltaLon / 2) * Math.sin(deltaLon / 2);
+        return 6371.0 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 }

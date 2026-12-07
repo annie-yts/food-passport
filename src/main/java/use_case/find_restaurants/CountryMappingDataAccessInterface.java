@@ -3,7 +3,7 @@ package use_case.find_restaurants;
 import java.util.Set;
 
 /** Gives the OpenStreetMap cuisine tags that match each country's food. */
-public interface CountryMappingGateway {
+public interface CountryMappingDataAccessInterface {
     /**
      * Returns the OpenStreetMap cuisine tags for a country's food.
      *

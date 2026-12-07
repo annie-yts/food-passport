@@ -11,10 +11,10 @@ import java.util.Optional;
 import org.json.JSONObject;
 import use_case.find_restaurants.Coordinates;
 import use_case.find_restaurants.GatewayException;
-import use_case.find_restaurants.LocationGateway;
+import use_case.find_restaurants.LocationDataAccessInterface;
 
 /** Approximates the user's location from their IP address (city-level accuracy). */
-public class IpLocationGateway implements LocationGateway {
+public class IpLocationGateway implements LocationDataAccessInterface {
     private static final String URL =
             "http://ip-api.com/json/?fields=status,lat,lon,city,regionName,country";
 

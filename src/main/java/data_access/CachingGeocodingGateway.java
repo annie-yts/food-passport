@@ -6,11 +6,11 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import use_case.find_restaurants.Coordinates;
 import use_case.find_restaurants.GatewayException;
-import use_case.find_restaurants.GeocodingGateway;
+import use_case.find_restaurants.GeocodingDataAccessInterface;
 
 /** Remembers addresses that were already geocoded so repeat searches skip the network. */
-public class CachingGeocodingGateway implements GeocodingGateway {
-    private final GeocodingGateway delegate;
+public class CachingGeocodingGateway implements GeocodingDataAccessInterface {
+    private final GeocodingDataAccessInterface delegate;
     private final Map<String, Coordinates> cache = new ConcurrentHashMap<>();
 
     /**
@@ -18,7 +18,7 @@ public class CachingGeocodingGateway implements GeocodingGateway {
      *
      * @param delegate the gateway that does the real lookups
      */
-    public CachingGeocodingGateway(GeocodingGateway delegate) {
+    public CachingGeocodingGateway(GeocodingDataAccessInterface delegate) {
         this.delegate = delegate;
     }
 

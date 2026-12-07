@@ -1,6 +1,6 @@
 package view;
 
-import entities.CountryGraph;
+import interface_adapter.world_map.CountryMapShape;
 import interface_adapter.world_map.WorldMapViewModel;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -17,16 +17,16 @@ import javax.swing.JPanel;
 /** Draws the world map, shading each country by how many stamps it has. */
 public class WorldMapPanel extends JPanel {
 
-    private final CountryGraph[] countryGraphs;
+    private final CountryMapShape[] countryGraphs;
     private final WorldMapViewModel viewModel;
-    private final Map<CountryGraph, Path2D.Double> countryShapes = new HashMap<>();
+    private final Map<CountryMapShape, Path2D.Double> countryShapes = new HashMap<>();
 
     /**
      * Creates the map with its own view model.
      *
      * @param countryGraphs every country's shape
      */
-    public WorldMapPanel(CountryGraph[] countryGraphs) {
+    public WorldMapPanel(CountryMapShape[] countryGraphs) {
         this(countryGraphs, new WorldMapViewModel());
     }
 
@@ -36,14 +36,14 @@ public class WorldMapPanel extends JPanel {
      * @param countryGraphs every country's shape
      * @param viewModel the World Map view model
      */
-    public WorldMapPanel(CountryGraph[] countryGraphs, WorldMapViewModel viewModel) {
+    public WorldMapPanel(CountryMapShape[] countryGraphs, WorldMapViewModel viewModel) {
         this(countryGraphs, viewModel, country -> {});
     }
 
     WorldMapPanel(
-            CountryGraph[] countryGraphs,
+            CountryMapShape[] countryGraphs,
             WorldMapViewModel viewModel,
-            Consumer<CountryGraph> onSelect) {
+            Consumer<CountryMapShape> onSelect) {
         setPreferredSize(new Dimension(680, 340));
         this.countryGraphs = countryGraphs;
         this.viewModel = viewModel;
@@ -54,7 +54,7 @@ public class WorldMapPanel extends JPanel {
                     public void mouseClicked(MouseEvent e) {
                         // The last painted shape is on top if two boundaries overlap.
                         for (int i = countryGraphs.length - 1; i >= 0; i--) {
-                            CountryGraph country = countryGraphs[i];
+                            CountryMapShape country = countryGraphs[i];
                             Path2D path = countryShapes.get(country);
                             if (path != null && path.contains(e.getPoint())) {
                                 onSelect.accept(country);

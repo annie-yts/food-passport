@@ -1,6 +1,6 @@
 package view;
 
-import entities.CountryGraph;
+import interface_adapter.world_map.CountryMapShape;
 import interface_adapter.world_map.WorldMapViewModel;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
@@ -20,7 +20,7 @@ public class WorldMapView extends JPanel {
      * @param countries every country's shape
      * @param backToHome what to run when Back to Home is clicked
      */
-    public WorldMapView(CountryGraph[] countries, Runnable backToHome) {
+    public WorldMapView(CountryMapShape[] countries, Runnable backToHome) {
         this(countries, new WorldMapViewModel(), backToHome);
     }
 
@@ -31,7 +31,7 @@ public class WorldMapView extends JPanel {
      * @param model the World Map view model
      * @param backToHome what to run when Back to Home is clicked
      */
-    public WorldMapView(CountryGraph[] countries, WorldMapViewModel model, Runnable backToHome) {
+    public WorldMapView(CountryMapShape[] countries, WorldMapViewModel model, Runnable backToHome) {
         super(new BorderLayout(10, 10));
         final WorldMapSideBarPanel sidebar = new WorldMapSideBarPanel();
         final WorldMapPanel map =

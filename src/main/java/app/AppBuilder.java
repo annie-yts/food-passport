@@ -15,6 +15,7 @@ import data_access.OverpassPlacesGateway;
 import data_access.PngStatsExporter;
 import data_access.TheMealDbClient;
 import data_access.WorldmapAccessObject;
+import entities.CountryGraph;
 import entities.UserFactory;
 import interface_adapter.ViewManagerModel;
 import interface_adapter.account_settings.AccountSettingsViewModel;
@@ -57,6 +58,7 @@ import interface_adapter.profile.ProfileViewModel;
 import interface_adapter.signup.SignupController;
 import interface_adapter.signup.SignupPresenter;
 import interface_adapter.signup.SignupViewModel;
+import interface_adapter.world_map.CountryMapShape;
 import interface_adapter.world_map.OpenWorldMapController;
 import interface_adapter.world_map.OpenWorldMapPresenter;
 import interface_adapter.world_map.WorldMapViewModel;
@@ -214,9 +216,22 @@ public class AppBuilder {
      * @return this builder, for chaining
      */
     public AppBuilder addWorldMapView() { // this method should come first when building in main
+        final CountryGraph[] countryGraphs =
+                new WorldmapAccessObject().getCountryGraph("/worldmap.geojson");
+        final CountryMapShape[] countryShapes =
+                java.util.Arrays.stream(countryGraphs)
+                        .map(
+                                country ->
+                                        new CountryMapShape(
+                                                country.getName(),
+                                                country.getIsoCode(),
+                                                country.getFlagCode(),
+                                                country.getRegion(),
+                                                country.getCoordinates()))
+                        .toArray(CountryMapShape[]::new);
         worldMapView =
                 new WorldMapView(
-                        new WorldmapAccessObject().getCountryGraph("/worldmap.geojson"),
+                        countryShapes,
                         worldMapViewModel,
                         () -> switchTo(HomeViewModel.VIEW_NAME));
         cardPanel.add(worldMapView, WorldMapView.VIEW_NAME);
@@ -351,7 +366,7 @@ public class AppBuilder {
                         profileViewModel,
                         accountSettingsViewModel,
                         loginViewModel,
-                        findRestaurantsViewModel);
+                        findRestaurantsViewModel::reset);
 
         final LogoutInputBoundary logoutInteractor =
                 new LogoutInteractor(userDataAccessObject, logoutOutputBoundary);

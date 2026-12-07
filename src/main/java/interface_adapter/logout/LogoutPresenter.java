@@ -3,7 +3,6 @@ package interface_adapter.logout;
 import interface_adapter.ViewManagerModel;
 import interface_adapter.account_settings.AccountSettingsState;
 import interface_adapter.account_settings.AccountSettingsViewModel;
-import interface_adapter.find_restaurants.FindRestaurantsViewModel;
 import interface_adapter.home.HomeState;
 import interface_adapter.home.HomeViewModel;
 import interface_adapter.login.LoginState;
@@ -27,7 +26,7 @@ public class LogoutPresenter implements LogoutOutputBoundary {
     private final ProfileViewModel profileViewModel;
     private final ViewManagerModel viewManagerModel;
     private final LoginViewModel loginViewModel;
-    private final FindRestaurantsViewModel findRestaurantsViewModel;
+    private final Runnable clearRestaurantSearch;
     private final AccountSettingsViewModel accountSettingsViewModel;
 
     /**
@@ -38,7 +37,7 @@ public class LogoutPresenter implements LogoutOutputBoundary {
      * @param profileViewModel the Profile screen's view model
      * @param accountSettingsViewModel the Account Settings screen's view model
      * @param loginViewModel the Login screen's view model
-     * @param findRestaurantsViewModel the Find Restaurants screen's view model, cleared on logout
+     * @param clearRestaurantSearch clears the previous user's restaurant search on logout
      */
     public LogoutPresenter(
             ViewManagerModel viewManagerModel,
@@ -46,13 +45,13 @@ public class LogoutPresenter implements LogoutOutputBoundary {
             ProfileViewModel profileViewModel,
             AccountSettingsViewModel accountSettingsViewModel,
             LoginViewModel loginViewModel,
-            FindRestaurantsViewModel findRestaurantsViewModel) {
+            Runnable clearRestaurantSearch) {
         this.viewManagerModel = viewManagerModel;
         this.homeViewModel = homeViewModel;
         this.profileViewModel = profileViewModel;
         this.accountSettingsViewModel = accountSettingsViewModel;
         this.loginViewModel = loginViewModel;
-        this.findRestaurantsViewModel = findRestaurantsViewModel;
+        this.clearRestaurantSearch = clearRestaurantSearch;
     }
 
     @Override
@@ -79,6 +78,6 @@ public class LogoutPresenter implements LogoutOutputBoundary {
         this.viewManagerModel.notifyViewChanged();
 
         // Clear the previous user's Find Restaurants address and results
-        findRestaurantsViewModel.reset();
+        clearRestaurantSearch.run();
     }
 }
