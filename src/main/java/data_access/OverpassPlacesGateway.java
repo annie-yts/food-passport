@@ -36,18 +36,34 @@ public class OverpassPlacesGateway implements PlacesDataAccessInterface {
     public List<NearbyRestaurant> findNearby(Coordinates center, double radiusKm, Set<String> cuisineTags)
             throws GatewayException {
         final String query = buildQuery(center, radiusKm, cuisineTags);
-        GatewayException lastBusy = null;
+        GatewayException lastFailure = null;
+        boolean allBusy = true;
+        boolean allTimedOut = true;
         for (String url : URLS) {
             try {
                 return search(url, query, cuisineTags);
             } catch (GatewayException ex) {
-                if (ex.getReason() != GatewayException.Reason.SERVER_BUSY) {
-                    throw ex;
+                lastFailure = ex;
+                allBusy &= ex.getReason() == GatewayException.Reason.SERVER_BUSY;
+                allTimedOut &= ex.getReason() == GatewayException.Reason.TIMEOUT;
+                if (Thread.currentThread().isInterrupted()) {
+                    break;
                 }
-                lastBusy = ex;
             }
         }
-        throw lastBusy;
+        if (allBusy) {
+            throw new GatewayException(
+                    GatewayException.Reason.SERVER_BUSY,
+                    "All Overpass servers are busy",
+                    lastFailure);
+        }
+        if (allTimedOut) {
+            throw new GatewayException(
+                    GatewayException.Reason.TIMEOUT,
+                    "All Overpass servers timed out",
+                    lastFailure);
+        }
+        throw new GatewayException("All Overpass servers failed", lastFailure);
     }
 
     private List<NearbyRestaurant> search(String url, String query, Set<String> cuisineTags)
