@@ -41,6 +41,7 @@ public class FindRestaurantsPresenter implements FindRestaurantsOutputBoundary {
     public void prepareFailView(String errorMessage) {
         FindRestaurantsState state = viewModel.getState();
         state.setResultLines(new ArrayList<>());
+        state.setMatchedLocation("");
         state.setErrorMessage(errorMessage);
         viewModel.notifyStateChanged();
     }

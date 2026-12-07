@@ -23,19 +23,39 @@ import use_case.find_restaurants.PlacesGateway;
 
 /** Finds restaurants near a point using OpenStreetMap's Overpass service. */
 public class OverpassPlacesGateway implements PlacesGateway {
-    private static final String URL = "https://overpass-api.de/api/interpreter";
-    private static final String USER_AGENT = "FoodPassport-CSC207/1.0";
+    private static final List<String> URLS = List.of(
+            "https://overpass-api.de/api/interpreter",
+            "https://overpass.kumi.systems/api/interpreter");
+    private static final String USER_AGENT = "FoodPassport-csc207/1.0";
 
-    private final HttpClient client = HttpClient.newHttpClient();
+    private final HttpClient client = HttpClient.newBuilder()
+            .connectTimeout(Duration.ofSeconds(10))
+            .build();
 
     @Override
     public List<Restaurant> findNearby(Coordinates center, double radiusKm, Set<String> cuisineTags)
             throws GatewayException {
+        final String query = buildQuery(center, radiusKm, cuisineTags);
+        GatewayException lastBusy = null;
+        for (String url : URLS) {
+            try {
+                return search(url, query, cuisineTags);
+            } catch (GatewayException ex) {
+                if (ex.getReason() != GatewayException.Reason.SERVER_BUSY) {
+                    throw ex;
+                }
+                lastBusy = ex;
+            }
+        }
+        throw lastBusy;
+    }
+
+    private List<Restaurant> search(String url, String query, Set<String> cuisineTags)
+            throws GatewayException {
         try {
-            final String query = buildQuery(center, radiusKm, cuisineTags);
             final HttpRequest request =
                     HttpRequest.newBuilder()
-                            .uri(URI.create(URL))
+                            .uri(URI.create(url))
                             .header("User-Agent", USER_AGENT)
                             .header("Content-Type", "application/x-www-form-urlencoded")
                             .timeout(Duration.ofSeconds(60))
@@ -97,7 +117,7 @@ public class OverpassPlacesGateway implements PlacesGateway {
         for (String tag : cuisineTags) {
             wantedCuisines.add(tag.trim().toLowerCase());
         }
-        final JSONArray elements = new JSONObject(body).getJSONArray("elements");
+        final JSONArray elements = json.getJSONArray("elements");
         final List<Restaurant> restaurants = new ArrayList<>();
         for (int i = 0; i < elements.length(); i++) {
             final JSONObject element = elements.getJSONObject(i);
