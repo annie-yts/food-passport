@@ -343,7 +343,7 @@ To run the test suite, open a terminal in the project root and run `mvn test`.
 ## <a name="code-quality"></a>Code Quality
 
 - **Tests.** The project has 244 JUnit tests in [src/test/java](src/test/java/). Interactor tests use in-memory data access objects for accounts and fake services for restaurant searches, so those tests can run without network access.
-- **Checkstyle.** The [team configuration](checkstyle.xml) uses the course's Google Checks with four-space indentation. A scan of production and test sources with Checkstyle 14.1.0 reported five import-order warnings in [PassportTest.java](src/test/java/entities/PassportTest.java).
+- **Checkstyle.** All production and test Java sources passed Checkstyle 14.1.0 with zero warnings using the [team configuration](checkstyle.xml), which follows the course's Google Checks with four-space indentation.
 - **Javadoc.** Public classes and methods use Javadoc to describe responsibilities, inputs and results. For example, the [dish search input boundary](src/main/java/use_case/discover_dishes/DiscoverDishesInputBoundary.java) documents what a caller supplies to request a page of recipes.
 - **Pull requests.** Work starts from the latest `main` on a feature branch. The author makes small commits, resolves conflicts locally and opens a pull request. At least one teammate reviews it before merge, with feedback and decisions recorded on the PR. [Team Contract](TeamContract.md#git-workflow)
 
