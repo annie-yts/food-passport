@@ -27,7 +27,8 @@ public class CachingPlacesGateway implements PlacesDataAccessInterface {
     }
 
     @Override
-    public List<NearbyRestaurant> findNearby(Coordinates center, double radiusKm, Set<String> cuisineTags)
+    public List<NearbyRestaurant> findNearby(Coordinates center, double radiusKm,
+                                             Set<String> cuisineTags)
             throws GatewayException {
         final String key =
                 String.format(

@@ -137,7 +137,8 @@ public class FindRestaurantsInteractorTest {
     @Test
     void currentLocationSkipsAddressAndSucceeds() {
         final RecordingPresenter presenter = new RecordingPresenter();
-        final PlacesDataAccessInterface places = (c, r, t) -> List.of(restaurant("Near", 43.651, -79.38));
+        final PlacesDataAccessInterface places =
+                (c, r, t) -> List.of(restaurant("Near", 43.651, -79.38));
         new FindRestaurantsInteractor(JAPAN, address -> Optional.empty(), HERE, places, presenter)
                 .execute(FindRestaurantsInputData.forCurrentLocation("JP", 5));
 

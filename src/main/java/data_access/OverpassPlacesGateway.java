@@ -33,7 +33,8 @@ public class OverpassPlacesGateway implements PlacesDataAccessInterface {
             .build();
 
     @Override
-    public List<NearbyRestaurant> findNearby(Coordinates center, double radiusKm, Set<String> cuisineTags)
+    public List<NearbyRestaurant> findNearby(Coordinates center, double radiusKm,
+                                             Set<String> cuisineTags)
             throws GatewayException {
         final String query = buildQuery(center, radiusKm, cuisineTags);
         GatewayException lastFailure = null;
@@ -119,7 +120,8 @@ public class OverpassPlacesGateway implements PlacesDataAccessInterface {
                 center.longitude());
     }
 
-    private List<NearbyRestaurant> parse(String body, Set<String> cuisineTags) throws GatewayException {
+    private List<NearbyRestaurant> parse(String body,
+            Set<String> cuisineTags) throws GatewayException {
         final JSONObject json = new JSONObject(body);
 
         // Overpass can answer 200 OK with no elements and a "remark" explaining a runtime error
@@ -155,7 +157,8 @@ public class OverpassPlacesGateway implements PlacesDataAccessInterface {
                             ? element.getDouble("lon")
                             : element.getJSONObject("center").getDouble("lon");
             restaurants.add(
-                    new NearbyRestaurant(tags.getString("name"), lat, lon, cuisines, buildAddress(tags)));
+                    new NearbyRestaurant(tags.getString("name"), lat, lon, cuisines,
+                            buildAddress(tags)));
         }
         return restaurants;
     }

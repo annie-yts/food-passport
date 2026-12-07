@@ -75,7 +75,8 @@ class WorldMapColorTest {
                 () -> {
                     double[][] ring = {{-20, -20}, {20, -20}, {20, 20}, {-20, 20}};
                     CountryMapShape country =
-                            new CountryMapShape("Italy", "ITA", "", "", new double[][][][] {{ring}});
+                            new CountryMapShape("Italy", "ITA", "", "",
+                                    new double[][][][] {{ring}});
                     WorldMapViewModel model = new WorldMapViewModel();
                     WorldMapView view =
                             new WorldMapView(new CountryMapShape[] {country}, model, () -> {});

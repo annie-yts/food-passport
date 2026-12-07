@@ -93,7 +93,8 @@ public class FindRestaurantsInteractor implements FindRestaurantsInputBoundary {
                 return;
             }
 
-            List<NearbyRestaurant> found = places.findNearby(center.get(), in.radiusKm(), countryTags);
+            List<NearbyRestaurant> found =
+                    places.findNearby(center.get(), in.radiusKm(), countryTags);
             List<FindRestaurantsOutputData.RestaurantResult> results = new ArrayList<>();
             for (NearbyRestaurant r : found) {
                 List<String> matching =
