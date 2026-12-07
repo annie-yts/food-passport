@@ -269,31 +269,46 @@ TheMealDB describes recipes by country or area, while OpenStreetMap restaurants 
 
 ## <a name="clean-architecture"></a>Clean Architecture
 
-- Each external API sits behind an interface in the use-case layer. TheMealDB is reached through `DiscoverDishesDataAccessInterface` (Use Case 4) and `SearchDishApiAccessInterface` (Use Case 2), both implemented by `TheMealDbClient`. Use Case 5 uses `GeocodingGateway`, `PlacesGateway` and `LocationGateway` for the three map services, and `CountryMappingGateway` for the country mapping table. Interactors never see HTTP or JSON.
-- Persistence goes through data access interfaces defined in the use-case layer, with separate ones for each use case (for example `StampDishDataAccessInterface`, `OpenProfileDataAccessInterface` and `BucketListDataAccessInterface`). `FilePassportDataAccessObject` implements 8 of these interfaces and saves each passport as a local JSON file. User accounts and passport data are stored locally, with each user's passport associated with a unique user ID. This follows the Dependency Inversion Principle, allowing the storage implementation to be replaced in the future without modifying the core use cases.
+The use cases follow the same layering: dependencies point inward from the Swing screens and data adapters to interfaces owned by the use-case layer.
 
-### Hard parts we chose on purpose (where the rigour is)
-<!-- To be replaced by the Complexity table in a later step. -->
-1. **Connecting two classification systems:** TheMealDB areas and OSM cuisine tags have no common key. The mapping table and its rules (what to include, what to exclude, splitting multi-value tags) are our own design, and they're what link UC2, UC4 and UC5.
-2. **Map rendering:** parsing GeoJSON, projecting it onto the screen, colouring countries, and detecting which country was clicked (`Path2D.contains`).
-3. **Statistics:** coverage per continent, rating aggregates, and the country → dish tree. Regions come from `country_mapping.json`.
-4. **Testability:** every interactor can be unit-tested with fake gateways and an in-memory DAO, with no network needed.
+```mermaid
+flowchart LR
+    View --> Controller
+    Controller -->|calls| Input["Input Boundary"]
+    Interactor -. implements .-> Input
+    Interactor -->|calls| Output["Output Boundary"]
+    Presenter -. implements .-> Output
+    Presenter -->|updates| VM["View Model"]
+    View -->|observes| VM
+    Interactor -->|uses| Port["Data Access Interface"]
+    Data["Data Access (JSON files, APIs)"] -. implements .-> Port
+    Interactor --> Entities
+```
+
+- Each use case defines the interfaces it needs. For example, `FilePassportDataAccessObject` implements eight use-case interfaces backed by the same per-user passport file.
+- Interactors work with entities and use-case data. Swing widgets belong to the views, and the outer data adapters handle HTTP requests and JSON parsing.
+- Running `cave verify` with [CAVE 1.1.0](https://www.npmjs.com/package/clean-architecture-visualizer) marked 16 of 17 modules as passing. It flagged three dependencies in `find_restaurants`: `presenter → entities`, `viewModel → entities` and `useCaseInteractor → dataAccess`.
 
 ---
 
 ## <a name="solid-principles"></a>SOLID Principles
 
-<!-- To be filled in a later step. -->
+| Principle | Where you can see it |
+|---|---|
+| Single responsibility (SRP) | `ProfileStats` calculates the figures used by both the profile and the exported card. `PngStatsExporter` handles the card layout and draws the PNG. |
+| Open/closed (OCP) | To add caching, `AppBuilder` wraps `OverpassPlacesGateway` in `CachingPlacesGateway`. Both implement `PlacesGateway`, so the restaurant search and the Overpass query logic can stay the same. |
+| Liskov substitution (LSP) | `LoginInteractorTest` supplies `InMemoryUserDataAccessObject` in place of the file-backed user store. The same login interactor checks credentials through `LoginUserDataAccessInterface` with either implementation. |
+| Interface segregation (ISP) | `OpenProfileDataAccessInterface` exposes only `getPassport`, while `DeleteAccountPassportDataAccessInterface` exposes only `deletePassport`. Both are implemented by the same file store. |
+| Dependency inversion (DIP) | `DiscoverDishesInteractor` depends on `DiscoverDishesDataAccessInterface`. The outer adapter `TheMealDbClient` implements that interface and handles the recipe service's HTTP and JSON details. |
 
 ---
 
 ## <a name="design-patterns"></a>Design Patterns
 
-- **Adapter:** each gateway translates an external API's format (TheMealDB areas, OSM `cuisine` tags) into our own `Dish` and `Restaurant` Entities, using the mapping table.
-- In Use Case 5, NominatimGeocodingGateway, IpLocationGateway, and OverpassPlacesGateway implement GeocodingGateway, LocationGateway, and PlacesGateway. FindRestaurantsInteractor depends only on those interfaces, so it is tested with fake gateways and no network.
-- **Decorator:** `CachingPlacesGateway` wraps `OverpassPlacesGateway` and remembers results in memory for the current session, so repeating the same search doesn't call Overpass again. This cuts API calls and respects OSM usage limits. The cache is cleared when the app closes.
-- **Observer:** each screen registers as a listener on its view model (for example `LoginViewModelListener` and `ProfileViewModelListener`) and redraws when the presenter updates the state. `ViewManager` listens to `ViewManagerModel` in the same way to switch screens, and `WorldMapView` registers a listener on `WorldMapViewModel`. The world map and the profile don't listen for new stamps: they reload from the passport each time they are opened.
-- **Strategy (stretch):** each badge rule is its own class, so adding a badge doesn't touch existing code.
+- **Adapter.** `TheMealDbClient` turns recipe responses into `Dish` objects. For nearby searches, `NominatimGeocodingGateway` turns address-search results into `Coordinates`, and `OverpassPlacesGateway` turns matching OpenStreetMap features into `Restaurant` objects.
+- **Decorator.** `CachingPlacesGateway` wraps another `PlacesGateway`. It delegates the first search and reuses the results for the same location, radius and cuisine tags during the session.
+- **Observer.** `LoginView` registers as a listener on `LoginViewModel`. When login fails, the presenter sets the error and the model notifies the view to display it. `ViewManager` listens to `ViewManagerModel` in the same way to switch screens.
+- **Factory.** Sign-up calls `UserFactory` to create a user with a fresh ID. `TheMealDbClient` calls `DishFactory` to build a dish from the recipe fields and the mapped country code.
 
 ---
 
