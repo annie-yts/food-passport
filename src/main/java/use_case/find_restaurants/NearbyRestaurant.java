@@ -16,7 +16,7 @@ public class NearbyRestaurant {
      * @param name the restaurant's name
      * @param latitude its latitude
      * @param longitude its longitude
-     * @param cuisineTags its OpenStreeMap cuisine tags
+     * @param cuisineTags its OpenStreetMap cuisine tags
      * @param address its street address, or "Address not listed"
      */
     public NearbyRestaurant(
