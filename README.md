@@ -52,114 +52,186 @@ Food & lifestyle / personal data tracking
 
 ## <a name="use-cases"></a>Use Cases
 
-### Use Case 1: Account and Profile
-This use case covers everything tied to the user's account: authentication, account settings, and the profile page with stats.
+After the user logs in, the Home screen offers **Add Stamp**, **World Map**, **Discover**, **Profile** and **Log Out**.
 
-**Main flow: sign up and log in**
-1. On launch, the user sees the Log In screen, with a **Go to Sign Up** button.
-2. To sign up, the user enters a username, a password, and the password again (Confirm Password). The system checks that every field is filled in, the passwords match, and the username is free, then creates a `User` with a new user ID. Their passport starts empty and is saved the first time they stamp a dish.
-3. To log in, the user enters their username and password (pressing Return also logs in). The system checks the password and opens the Home screen, which shows who is logged in and has buttons for **Add Stamp**, **World Map**, **Discover**, **Profile** and **Log Out**.
-4. The user clicks **Log Out** on the Home screen to return to the Log In screen.
+<details>
+<summary><b>Use Case 1: Account and Profile</b> (Arnab Karmokar)</summary>
+<br>
 
-**Main flow: profile and stats**
-1. From the Home screen, the user opens their Profile.
-2. The system shows their username and calculates: countries tried / total, % per continent, dish stamps per month, and **Your ratings**: every tried country ranked by average rating, with how many stamps each has.
-3. The system shows **Your stamps**: each tried country, expandable to its stamps (e.g. "Biryani · Nov 3"). Selecting a stamp shows its details (date, place, restaurant, rating, notes) next to the tree.
-4. To delete a stamp, the user selects it and clicks **Delete stamp**, then confirms in a popup. The system removes the stamp from the passport and refreshes the profile. If it was the country's only stamp, the country no longer counts as tried.
-5. The user clicks **Export**. The system generates a stats card (username, countries tried and % of the world, continent coverage, top 3 rated countries, stamps over the last 5 months, latest new country) and saves it as a new PNG image the user can send to friends.
+**Sign up and log in**
 
-**Main flow: account settings** (from the Profile)
-- **Change username:** user enters a new username. The system checks it's free and saves it. The user ID stays the same, so the passport is unaffected.
-- **Change password:** user enters their current password and a new one (twice). The system verifies the current password, then saves the new password.
-- **Delete account:** a note warns that all data, including the passport, is permanently deleted. The user types their username and password, then confirms in an "Are you sure?" popup. The system deletes the user from `data/users.json`, deletes their passport file, and returns to the Log In screen.
+1. The app opens on **Log In**. A new user selects **Go to Sign Up**, enters a username and password, and repeats the password in **Confirm Password**. The system creates an account with a permanent user ID and an empty passport.
+2. The user logs in with their username and password by clicking **Log In** or pressing Return. The Home screen shows who is logged in.
+3. The user can select **Log Out** from Home to return to **Log In**.
 
-**Alternative flows**
-- Any field left empty (sign up, log in or account settings) → a popup names every empty field, e.g. "Username and Password cannot be empty.", and nothing is saved.
-- Passwords don't match (sign up) → "Passwords don't match." is shown and nothing is saved.
-- Username already taken (sign up or change username) → "Username is already taken." is shown and nothing is saved.
-- Unknown username at log in → "Username does not exist." is shown.
-- Wrong password at log in → "Incorrect password." is shown.
-- Wrong current password (change password) or wrong username/password (delete account) → error is shown and nothing changes.
-- User says No to the "Are you sure?" popup → nothing is deleted.
-- User cancels the "Delete this stamp?" popup → the stamp is kept.
-- New user with no stamps → the profile shows an empty state with a prompt to stamp a first dish. Export is disabled.
-- Image can't be saved (e.g. no write permission) → error is shown and the profile stays open.
+**View, share and manage the passport**
 
-### Use Case 2: Stamp a Dish
-**Main flow**
-1. User opens "Add Stamp" and types a dish name.
-2. System searches TheMealDB and suggests matching dishes, each with its country (from the dish's area, via the mapping table).
-3. User picks a suggestion, then enters date, place type (home / restaurant / travel / other), rating (1–5), and notes. When the place is **Restaurant**, a **Restaurant Name** field appears.
-4. System saves a dish stamp and updates the passport.
-5. If this is the user's first dish from that country, the system shows "New country: Ethiopia!".
+1. The user opens **Profile** from Home. The profile shows their username, countries tried out of the total, coverage by continent and stamps by month. **Your ratings** ranks countries by average rating and shows how many stamps each has.
+2. Under **Your stamps**, the user expands a country and selects a stamp to see its dish, date, place, restaurant, rating and notes. To remove it, the user selects **Delete stamp** and confirms. The profile refreshes. If it was the country's only stamp, that country no longer counts as tried.
+3. The user selects **Export** and chooses where to save a PNG. The card shows their username, world and continent coverage, up to three top-rated countries, stamps over the last five months and their latest new country.
+
+**Manage account settings**
+
+- From **Account Settings** on the profile, the user can choose a new username. The passport stays linked to their permanent ID.
+- To change their password, the user enters their current password and the new password twice.
+- To delete the account, the user enters their username and password and confirms “Are you sure you want to delete your account? This can't be undone.” The system removes the account and its passport file, then returns to **Log In**.
 
 **Alternative flows**
-- Dish not found → user enters the dish name themselves and picks its country from a list.
-- Dish's area doesn't map to a country → user picks the country from a list.
-- Missing or invalid fields (no country, rating out of range, future date) → error is shown and nothing is saved.
-- API unavailable → user can still stamp a dish they type in, with a manually picked country.
 
-*This is the only use case that creates stamps.*
+- A required field is empty: the system names the missing fields, for example, “Username and Password cannot be empty.”
+- The two new passwords differ during sign-up or a password change: “Passwords don't match.”
+- The requested username is taken: “Username is already taken.”
+- Login fails: “Username does not exist.” or “Incorrect password.”
+- Account settings credentials are incorrect: “Incorrect current password.” for a password change, or “Incorrect username or password.” for account deletion.
+- The user cancels either deletion confirmation: the stamp or account is kept.
+- The passport is empty: “No stamps yet. Stamp your first dish with Add Stamp on the Home screen!” **Export** is disabled.
+- The PNG cannot be saved: “Couldn't save the image. Try a different folder.” The profile stays open.
 
-### Use Case 3: View World Map
-**Main flow**
-1. User opens the Map view.
-2. System draws world country borders and shades each country by number of dish stamps (0, 1, 2–4, 5+).
-3. User clicks a country.
-4. System shows a side panel with the flag, name, region, number of dishes tried, average rating, first-tried date, last-tried date, and the list of dish stamps.
-5. Click **Discover Dishes** next to **Back to Home** to open the Discover Dishes use case with the input country setting as what user selects in the WorldMap.
+</details>
 
-**Alternative flows**
-- Click lands on ocean → nothing happens.
-- Country with no stamps → the panel shows "Not tried yet".
+<details>
+<summary><b>Use Case 2: Stamp a Dish</b> (Brian Chang)</summary>
+<br>
 
-### Use Case 4: Discover Dishes and Manage Bucket List
-**Main flow**
-1. From Home, open **Discover**, or choose **Discover Dishes** on the world map. Select a country or enter a dish name, then click **Search**.
-2. Discover shows up to six matching dishes per page. Each card displays the dish name, country and photo when available.
-3. Choose **Recipe** to read the instructions, or click the star to save the dish.
-4. Open **View My Bucket List** to see saved dishes and the date each was added. Each saved card offers the recipe and a star to remove it.
-5. To record a dish you have eaten, return to Home and open **Add Stamp**.
+This is the only use case that creates stamps.
 
-From the Discover screen, choose **Find Restaurants Nearby** to open Use Case 5.
+**Find a dish**
 
-**Alternative flows**
-- If a country or dish-name search returns no matching dishes, Discover shows **No Dish Found!**
-- An empty star (☆) saves the dish. Each saved dish appears once in the list. Click its filled star (★) to remove it.
+1. The user opens **Add Stamp**. The summary at the top shows their totals, for example, “Passport: 3 stamps · 2 countries”.
+2. Under **Find your dish**, the search box reads “Search for your dish, e.g. poutine”. Suggestions appear after the user pauses typing at least two characters. The user can also press Enter or select **Search**.
+3. The user selects a suggestion to use its dish name and country. If the suggestion says “pick a country”, the user chooses the country from the list.
 
-### Use Case 5: Find Restaurants Nearby
-**Main flow**
-1. Open **Find Restaurants Nearby** from Discover. A country search carries over the selected country. A dish-name search carries over the country of the first dish shown, if available. Confirm or change the country, then either:
-    - enter an address/neighbourhood/building name and a radius in km and click **Search**, or
-    - enter a radius and click **Use my location** to search near the user's approximate current location.
-2. System finds the search centre. For a typed address, it geocodes the address (Nominatim).
-3. System uses the mapping table to get the OSM cuisine tags for that country (e.g. Japan → `japanese`, `sushi`, `ramen`), then queries OpenStreetMap (Overpass) for restaurants with any of those tags.
-4. System lists results sorted by distance, with name, address, matching tags, and distance in km.
+**Enter a dish manually**
 
-**Note**
-Searches wait up to 60 seconds for Overpass. Results are cached in memory for the session, so repeating the same search (same location, radius, and country) is faster. **Use my location** is based on the user's IP address, so it is only approximate (city-level) and can be wrong on a VPN or a campus network. The country dropdown still sets the cuisine, so choosing Japan near Toronto finds Japanese restaurants in Toronto.
+1. The user ticks **Enter manually**, types the **Dish Name** and picks a **Country**.
+2. The same stamp details are available for a suggested dish and a manually entered one.
+
+**Fill in the stamp and save**
+
+1. **Date (YYYY-MM-DD)** starts with today's date. The user can change it to the day they ate the dish.
+2. The user chooses **Home**, **Restaurant**, **Travel** or **Other** under **Place**. Choosing **Restaurant** reveals the **Restaurant Name** field. The user picks a rating from 1 to 5 stars and can add **Notes**.
+3. The user selects **Save Stamp**. For the first stamp from a country, the system shows its name, for example, “New country: Ethiopia!” For a country already tried, it shows the dish name, for example, “Stamped Poutine.”
+4. The passport totals update and the form clears for the next entry, with today's date, Home and five stars selected.
 
 **Alternative flows**
-- Address left empty (typed search) → "Address cannot be empty." This does not apply to **Use my location**.
-- Radius is not a number → "Radius must be a number."
-- Radius is not a positive number → "Radius must be greater than 0."
-- Radius over 50 km → "Radius cannot be more than 50 km."
-- Address not found (typed search) → "Address not found."
-- Current location can't be determined (**Use my location**) → "Couldn't determine your location. Try typing an address instead."
-- No matching results in range (radius under 50 km) → "No matching restaurants found. Try increasing the radius."
-- No matching restaurants at the 50 km maximum → "No matching restaurants found within 50 km. Try a different address or country."
-- Country has no mapped OSM tags → system says nearby search isn't available for that country.
-- Overpass or the location service takes too long (over about 60 seconds, about 8 seconds for the location lookup) → "The search took too long. Please try again."
-- Overpass or the location service is busy (HTTP 429, 503, or 504) → "The restaurant server is busy right now. Please try again in a minute."
-- Nominatim, Overpass, or the location service can't be reached for any other reason → "Couldn't reach the map service. Please try again later."
+
+- No matches: for a search such as poutine, the message is “No matches for 'poutine'. Keep typing, or tick Enter manually.”
+- The recipe service is unavailable: “Couldn't reach TheMealDB. Enter the dish manually.” An unexpected search failure shows “Something went wrong with the search. Please try again.”
+- No suggestion selected: `Pick a dish from the list, or tick "Enter manually".`
+- Missing dish name: “Enter a dish name.” Missing or unrecognised country: “Pick a country.”
+- Rating outside 1–5: “Invalid rating. Rating must be between 1 and 5.”
+- Invalid date: “Invalid date. Date must be in format yyyy-mm-dd.” A future date gives “Invalid date. Date can't be in the future.”
+- Invalid place: “Pick where you ate it.”
+- The user selects **Back** with a dish selected, manual entry enabled or text in the search, dish name, restaurant or notes fields. The system asks “Leave without saving? Your stamp won't be saved.” **Stay** keeps the form open. **Leave** returns to Home.
+
+</details>
+
+<details>
+<summary><b>Use Case 3: View World Map</b> (Whole team)</summary>
+<br>
+
+**Read the map**
+
+1. The user opens **World Map** from Home. The **Dish stamps per country** legend shows how many dishes the user has stamped in each country: grey for **0**, light blue for **1**, medium blue for **2–4** and dark blue for **5+**.
+2. The side panel initially says “Select a country on the map.” Clicking a country shows its name, flag, region when available and **Dish stamps** count.
+3. For a tried country, the panel also shows **Average rating**, **First tried** and **Last tried**. Below the summary, each entry shows the dish name, date, rating and place, plus the restaurant name and notes when recorded.
+
+**Continue from the map**
+
+- **Discover Dishes** opens Discover with the selected country already picked if it appears in the country list. With no selection or no matching country, the picker is empty and the user can choose one.
+- **Back to Home** returns to Home.
+
+**Alternative flows**
+
+- Clicking the ocean leaves the current selection unchanged.
+- A country with zero stamps shows “Not tried yet”. The user can still select **Discover Dishes**.
+- If the flag image is missing, the panel shows “Flag unavailable”.
+
+</details>
+
+<details>
+<summary><b>Use Case 4: Discover Dishes and Manage Bucket List</b> (Siyuan (Andy) Chen)</summary>
+<br>
+
+**Search, browse and read a recipe**
+
+1. The user opens **Discover** from Home or **Discover Dishes** from the world map. They choose **Pick a Country** or type a name in **Dish**, then click **Search** or press Enter.
+2. Each page shows up to six dishes, with the dish name, country and a photo when available. **Prev** and **Next** move one page at a time. To jump to a page, the user enters its number and clicks **Apply**.
+3. **Recipe** opens a **Dish Details** window with the name, country, instructions and an optional photo.
+
+**Save dishes and find places to try them**
+
+1. The user clicks a card's empty star (☆) to save the dish. Its filled star (★) removes it. Each saved dish appears once.
+2. **View My Bucket List** opens the saved dishes. Each card shows a **Saved on** date, a **Recipe** button and a star to remove it.
+3. **Find Restaurants Nearby** opens the restaurant search with the selected country, or the country of the first dish on the displayed page after a dish-name search, when available. To record eating a dish, the user returns to Home and opens **Add Stamp**.
+
+**Alternative flows**
+
+- No matching dishes: “No Dish Found!”
+- The requested page is past the last page: the system reports the total, for example, “Out of scope! The overall pages are 2” for two pages.
+- The dish search cannot reach the service: “Network error!”
+- The list has no saved dishes: “Your bucket list is empty.”
+- A change to the list cannot be saved: “Could not save your bucket list. Please try again.”
+- The saved list cannot be opened: “Could not open your bucket list.”
+
+</details>
+
+<details>
+<summary><b>Use Case 5: Find Restaurants Nearby</b> (Annie Shen)</summary>
+<br>
+
+**Search for places serving a country's cuisine**
+
+1. The user opens **Find Restaurants Nearby** from Discover and checks the country. A country search carries over the selected country. A dish-name search carries over the first displayed dish's country when available.
+2. The user enters an address, neighbourhood or building name and a radius in kilometres, then selects **Search**. Alternatively, they enter a radius and select **Use my location**.
+3. The system finds the search centre and looks for restaurants tagged with the selected country's cuisine. For example, Japan matches Japanese cuisine, sushi and ramen. Results appear nearest first, with each restaurant's name, address, matching tags and distance in kilometres.
+
+**Alternative flows**
+
+- Typed search with a blank address: “Address cannot be empty.”
+- Invalid radius: “Radius must be a number.” for non-numeric input, “Radius must be greater than 0.” for zero or a negative value, or “Radius cannot be more than 50 km.” above the limit.
+- The address cannot be located: “Address not found.”
+- Current location cannot be determined: “Couldn't determine your location. Try typing an address instead.”
+- No cuisine tags for the country: “Nearby search isn't available for this country.”
+- No results below the maximum radius: “No matching restaurants found. Try increasing the radius.”
+- No results at 50 km: “No matching restaurants found within 50 km. Try a different address or country.”
+- A request times out (up to 60 seconds for the restaurant search or 8 seconds for location lookup): “The search took too long. Please try again.”
+- The service is busy: “The restaurant server is busy right now. Please try again in a minute.”
+- The map service cannot be reached: “Couldn't reach the map service. Please try again later.”
+
+**Notes**
+
+- Results are cached for the session, so repeating the same search is faster.
+- **Use my location** uses the user's IP address. The location is approximate (city-level) and can be wrong on a VPN or campus network.
+- The country sets the cuisine, and the address sets the search area. Choosing Japan and entering a Toronto address finds Japanese restaurants in Toronto.
 
 *This use case is for discovery only. It never creates stamps.*
+
+</details>
+
+### Complexity
+
+What makes each use case more than a simple form:
+
+| Use case | Complexity |
+|---|---|
+| UC1 · Account and Profile | **Keeping a passport linked to its owner.** A permanent user ID identifies the passport file, so changing a username preserves every stamp and deleting an account removes the correct file. The profile and exported card both use `ProfileStats`. The Java2D exporter measures text and shortens long names to fit the card. |
+| UC2 · Stamp a Dish | **Searching while the user types.** Each keystroke restarts a 300 ms timer. When typing pauses, a `SwingWorker` looks up suggestions in the background so the form stays responsive. If the user keeps typing during a request, only the latest pending query runs next. |
+| UC3 · View World Map | **Making each country clickable.** The app reads GeoJSON boundaries and projects them onto the screen, keeping the separate pieces of a `MultiPolygon` together as one country. It shades the shape by stamp count and uses `Path2D.contains` to identify a click. If the map data marks the two-letter flag code as missing, the app uses the Natural Earth identifier to look up the flag. |
+| UC4 · Discover Dishes and Manage Bucket List | **Matching recipes to countries.** TheMealDB can label a dish with an area shared by several countries. Discover uses the dish's country name when supplied and accepts an area alone only if it maps to one country. Nearby restaurant search reuses the same mapping table to turn a country's area into OpenStreetMap cuisine tags. |
+| UC5 · Find Restaurants Nearby | **Handling unreliable map services.** The app gives different messages when the restaurant service is busy (HTTP 429, 503 or 504), a request times out, or a service cannot be reached. It caches restaurant results for repeat searches and sorts matches by straight-line distance using the haversine formula. **Use my location** estimates the search centre from the user's IP address. |
 
 ---
 
 ## <a name="screenshots"></a>Screenshots
 
-<!-- To be filled in a later step. -->
+| **Log In** | **Home** | **Add Stamp** |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/login.png" alt="Log In with username and password fields" width="280"> | <img src="docs/screenshots/home.png" alt="Home screen after login with navigation to the passport features" width="280"> | <img src="docs/screenshots/add-stamp.png" alt="Poutine selected for a Canadian dish stamp with a five-star rating" width="280"> |
+| **World Map** | **Discover Dishes** | **Bucket List** |
+| <img src="docs/screenshots/world-map.png" alt="World map with Canada selected and four dish stamps in the side panel" width="280"> | <img src="docs/screenshots/discover.png" alt="Six Thai dishes shown in the Discover results" width="280"> | <img src="docs/screenshots/bucket-list.png" alt="Saved dishes with recipe buttons and the dates they were added" width="280"> |
+| **Find Restaurants Nearby** | **Profile** | **Exported Stats Card** |
+| <img src="docs/screenshots/find-restaurants.png" alt="Thai restaurants near Toronto listed by distance" width="280"> | <img src="docs/screenshots/profile.png" alt="Profile statistics and an expanded stamp list with Chicken Fried Rice selected" width="280"> | <img src="docs/screenshots/stats-card.png" alt="Exported passport card showing eight countries tried and sixteen dish stamps" width="280"> |
 
 ---
 
