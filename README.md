@@ -237,39 +237,33 @@ What makes each use case more than a simple form:
 
 ## <a name="api-usage"></a>API Usage
 
-| API                 | Docs                                                  | Used for                                                               | Key? | Called successfully? |
-|---------------------|-------------------------------------------------------|------------------------------------------------------------------------|---|---|
-| TheMealDB           | https://www.themealdb.com/api.php                     | Dish-name search (UC2 and UC4), country filter and recipe lookup (UC4) | Free test key `1` (education use) | ✓ |
-| Nominatim (OSM)     | https://nominatim.org/release-docs/latest/api/Search/ | Address → coordinates (UC5)                                            | None (read its usage policy) | ✓ |
-| Overpass API (OSM)  | https://wiki.openstreetmap.org/wiki/Overpass_API      | Nearby restaurants with matching `cuisine=*` tags (UC5)                | None | ✓ |
-| ip-api.com          | https://ip-api.com/docs/api:json                      | Approximate current location from IP address (UC5)                     | None | ✓ |
+| API | Used for | Key | Called successfully |
+|---|---|---|---|
+| [TheMealDB](https://www.themealdb.com/api.php) | Add Stamp and Discover search by dish name with `search.php?s=` (UC2 and UC4). For a country search, Discover sends the country name to `filter.php?a=`, then fetches each recipe by ID with `lookup.php?i=` (UC4). | Free test key `1` | Yes |
+| [Nominatim](https://nominatim.org/release-docs/latest/api/Search/) | Converts the address entered in Find Restaurants Nearby into coordinates (UC5). | None | Yes |
+| [Overpass API](https://wiki.openstreetmap.org/wiki/Overpass_API) | Searches OpenStreetMap for restaurants within the chosen radius whose cuisine tags match the selected country (UC5). | None | Yes |
+| [ip-api.com](https://ip-api.com/docs/api:json) | Estimates the search centre from the user's IP address when they select **Use my location** (UC5). | None | Yes |
 
-**Notes**
-- TheMealDB's multi-ingredient filter and some listings are premium-only; we only use free endpoints.
-- World borders are drawn from a bundled GeoJSON file (e.g. Natural Earth, public domain) using Java2D.
-- Country names and regions come from the bundled `src/main/resources/country_mapping.json`, and country flags are bundled images in `src/main/resources/flags` (their sources are listed in `flags/SOURCES.txt`). No API is called for them.
+**Bundled data (works offline)**
 
-### Country Mapping Table
+- [Country mapping](src/main/resources/country_mapping.json) lists 194 countries by three-letter code, with a display name, region and TheMealDB area label for each.
+- [World map](src/main/resources/worldmap.geojson) contains the country boundaries drawn on the map. Its dataset name is `ne_110m_admin_0_countries` (Natural Earth's 1:110 million country boundaries).
+- [Country flags](src/main/resources/flags/) are bundled PNGs. The two-letter files come from Flagpedia's public-domain 40 px set. The Somaliland and Northern Cyprus images come from Wikimedia Commons, with individual credits and licences in [SOURCES.txt](src/main/resources/flags/SOURCES.txt).
 
-Our two food data sources classify food differently. TheMealDB labels each dish with an *area* (e.g. `Japanese`, `Mexican`). OpenStreetMap labels each restaurant with free-form *cuisine tags* (e.g. `sushi`, `italian;pizza`, `ice_cream`). Neither source knows about the other, so we use our own **country mapping table** to translate both into one shared list of countries. Tags we can't map confidently to a country (e.g. `ice_cream`, `burger`) are excluded.
+### The country mapping table
 
-The app loads `src/main/resources/country_mapping.json` once at startup, so the country lists work offline. Use Cases 1, 2, 4 and 5 share it: Use Case 1 reads each country's region for continent coverage (profile and export), Use Case 2 uses it for the country list and to turn a dish's area into a country, Use Case 4 uses it for the country picker and dish search, and Use Case 5 uses it for the country dropdown and the cuisine tags. Use Case 3 (the world map) does not use it.
+TheMealDB describes recipes by country or area, while OpenStreetMap restaurants use free-form cuisine tags. The country code connects the two. For example, selecting Italy in Discover searches for `Italy` and keeps recipes mapped to `ITA`. Selecting Italy in Find Restaurants Nearby searches for any of the three tags in its row below.
 
-In Use Case 4, the picker displays country names and passes ISO 3166-1 alpha-3 codes to dish search. For a country search, the adapter sends the country name to `filter.php?a=` (for example, `Italy` for `ITA`), looks up each matching recipe by ID, and keeps recipes mapped to the requested country. Update the bundled file when TheMealDB adds countries. [TheMealDB area list](https://www.themealdb.com/api/json/v1/1/list.php?a=list)
-
-Nearby restaurant search (Use Case 5) builds the OSM cuisine tags for a country like this. The main tag is the country's TheMealDB area from `country_mapping.json`, lowercased, with spaces replaced by underscores (`Japanese` becomes `japanese`). A few areas also get extra hard-coded tags: `japanese` adds `sushi` and `ramen`, `italian` adds `pizza` and `pasta`, `chinese` adds `dim_sum`, and `mexican` adds `tacos`. A country whose area is blank or `unknown` gets no tags, so nearby search isn't available for it. The table below shows some examples.
-
-| Country | TheMealDB area | OSM cuisine tags |
+| Country | TheMealDB area | OpenStreetMap cuisine tags |
 |---|---|---|
-| JPN (Japan) | `Japanese` | `japanese`, `sushi`, `ramen` |
-| MEX (Mexico) | `Mexican` | `mexican`, `tacos` |
-| ITA (Italy) | `Italian` | `italian`, `pizza`, `pasta` |
-| … | … | … |
+| Japan (`JPN`) | `Japanese` | `japanese`, `sushi`, `ramen` |
+| Italy (`ITA`) | `Italian` | `italian`, `pizza`, `pasta` |
+| Mexico (`MEX`) | `Mexican` | `mexican`, `tacos` |
 
-**Rules**
-- Several countries can share a TheMealDB area label. Dish search uses the meal's country name when present. An area label alone identifies a country only if the mapping is unique. UC4 skips dishes without a mapped country.
-- An OSM tag maps to a country only if it clearly belongs to that country's food. Generic tags (`burger`, `ice_cream`, `coffee_shop`) and broad regional ones (`asian`, `middle_eastern`) are left out.
-- OSM tags can list several values (`italian;pizza`). We split them and match each value.
+- **Recipe matching.** Dish search uses the recipe's country name when supplied. If the name is blank, its area must identify exactly one country. Recipes without a match are skipped.
+- **Cuisine tags.** The main tag is the area label in lowercase, with spaces replaced by underscores. The three areas above have extra tags, as does `Chinese`, which adds `dim_sum`. A blank or `unknown` area produces no tags.
+- **Restaurant matching.** A restaurant can list several cuisines in one value. The app splits `italian;pizza` at the semicolon and checks each tag. Generic tags such as `burger` and broad regional tags such as `asian` do not identify a country in the mapping.
+- **Continent coverage.** The profile and exported stats card use each country's region to count how many countries the user has tried out of the total for each continent.
 
 ---
 
